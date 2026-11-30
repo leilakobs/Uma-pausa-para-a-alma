@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Caminho de Belém — 25 dias até o Natal | Uma pausa para a Alma</title>
+<meta name="description" content="Receba gratuitamente os dois materiais de Advento do canal Uma pausa para a Alma: o devocional A Caminho de Belém (25 dias) e o imprimível Advento em Família (25 cartões de missão + Cartinha para Jesus).">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  /* Fontes auto-hospedadas (OFL) — a página não depende do Google Fonts */
+  @font-face { font-family: "Caveat"; src: url("fonts/Caveat.ttf") format("truetype"); font-weight: 600 700; font-display: swap; }
+  @font-face { font-family: "Patrick Hand"; src: url("fonts/PatrickHand-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  :root {
+    --roxo-escuro: #5B2A86;
+    --roxo: #7B4BA6;
+    --rosa: #C2185B;
+    --dourado: #B8860B;
+    --dourado-claro: #F7E8A0;
+    --pessego: #FFE4C4;
+    --creme: #FFF8E7;
+    --tinta: #333333;
+    --cinza: #666666;
+    --verde-suave: #C8DCC0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 18px; line-height: 1.6;
+    color: var(--tinta); background: #ffffff;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
+  header { text-align: center; padding: 36px 0 8px; }
+  .stars { color: var(--dourado); font-size: 22px; letter-spacing: 10px; }
+  .brand {
+    font-family: "Caveat", cursive; font-size: 30px; font-weight: 700;
+    color: var(--roxo); margin-top: 6px;
+  }
+  h1 {
+    font-family: "Caveat", cursive; font-size: 56px; font-weight: 700;
+    color: var(--roxo-escuro); line-height: 1.05; margin: 10px 0 4px;
+  }
+  .subtitle {
+    font-family: "Patrick Hand", cursive; font-size: 24px; color: var(--rosa);
+  }
+  .nativity { text-align: center; margin: 18px auto 4px; max-width: 420px; }
+  .nativity svg { width: 100%; height: auto; display: block; }
+  .intro { text-align: center; font-size: 19px; margin: 14px 0 30px; }
+  .intro strong { color: var(--roxo-escuro); }
+  .verse-box {
+    background: var(--creme); border-radius: 14px; padding: 18px 22px;
+    text-align: center; margin: 0 0 34px;
+  }
+  .verse-box p { font-style: italic; }
+  .verse-box .ref { font-weight: 700; color: var(--rosa); font-style: normal; margin-top: 6px; }
+  h2 {
+    font-family: "Caveat", cursive; font-size: 40px; font-weight: 700;
+    color: var(--roxo-escuro); text-align: center; margin-bottom: 18px;
+  }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 20px; margin-bottom: 36px; }
+  @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card {
+    border: 2px solid var(--pessego); border-radius: 16px; padding: 22px;
+    background: #fff;
+  }
+  .card .tag {
+    display: inline-block; font-family: "Patrick Hand", cursive; font-size: 17px;
+    background: var(--pessego); color: var(--roxo-escuro);
+    border-radius: 999px; padding: 2px 14px; margin-bottom: 10px;
+  }
+  .card h3 {
+    font-family: "Caveat", cursive; font-size: 32px; font-weight: 700;
+    color: var(--roxo-escuro); line-height: 1.1; margin-bottom: 8px;
+  }
+  .card p { font-size: 17px; color: var(--tinta); }
+  .card .meta { font-size: 15px; color: var(--cinza); margin-top: 10px; }
+  .card .highlight { background: var(--dourado-claro); padding: 0 4px; border-radius: 4px; }
+  form {
+    background: var(--creme); border-radius: 16px; padding: 28px 24px;
+    margin-bottom: 30px;
+  }
+  form h2 { margin-bottom: 6px; }
+  form .form-sub { text-align: center; color: var(--cinza); margin-bottom: 20px; }
+  label { display: block; font-weight: 700; margin: 14px 0 6px; color: var(--roxo-escuro); }
+  label .optional { font-weight: 400; color: var(--cinza); font-size: 15px; }
+  input, textarea {
+    width: 100%; font-family: inherit; font-size: 18px; color: var(--tinta);
+    border: 2px solid #ddd; border-radius: 10px; padding: 12px 14px; background: #fff;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--roxo); }
+  textarea { min-height: 84px; resize: vertical; }
+  .error { color: var(--rosa); font-size: 15px; margin-top: 4px; display: none; }
+  button[type="submit"] {
+    width: 100%; margin-top: 22px; font-family: "Patrick Hand", cursive;
+    font-size: 24px; color: #fff; background: var(--roxo-escuro);
+    border: none; border-radius: 999px; padding: 14px 20px; cursor: pointer;
+  }
+  button[type="submit"]:hover { background: var(--roxo); }
+  button[type="submit"]:disabled { opacity: .6; cursor: wait; }
+  .privacy { text-align: center; font-size: 15px; color: var(--cinza); margin-top: 12px; }
+  .form-error {
+    display: none; background: #FDECEA; color: #8B1A1A; border-radius: 10px;
+    padding: 12px 14px; margin-top: 16px; font-size: 16px; text-align: center;
+  }
+  #success { display: none; text-align: center; }
+  #success h2 { color: var(--roxo-escuro); }
+  .download-btn {
+    display: block; text-decoration: none; text-align: center;
+    font-family: "Patrick Hand", cursive; font-size: 22px; color: #fff;
+    background: var(--roxo-escuro); border-radius: 999px; padding: 14px 20px;
+    margin: 12px 0;
+  }
+  .download-btn.gold { background: var(--dourado); }
+  .download-btn:hover { opacity: .9; }
+  .share-note { margin-top: 18px; font-size: 17px; }
+  .pix { font-size: 16px; color: var(--cinza); margin-top: 14px; }
+  .pix a { color: var(--roxo-escuro); }
+  footer { text-align: center; font-size: 16px; color: var(--cinza); margin-top: 36px; }
+  footer a { color: var(--roxo-escuro); text-decoration: none; margin: 0 6px; }
+  footer .stars { display: block; margin-bottom: 10px; }
+  @media (max-width: 480px) {
+    h1 { font-size: 44px; }
+    h2 { font-size: 34px; }
+    body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="stars">✦ ✦ ✦</div>
+    <div class="brand">Uma pausa para a Alma</div>
+    <h1>A Caminho de Belém</h1>
+    <div class="subtitle">25 dias até o Natal — um devocional por dia, do Gênesis a Belém</div>
+  </header>
+
+  <div class="nativity" aria-hidden="true">
+    <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Presépio com a estrela de Belém">
+      <polygon points="210,8 216,24 232,24 219,34 224,50 210,40 196,50 201,34 188,24 204,24" fill="#B8860B"/>
+      <polygon points="60,150 210,62 360,150" fill="#F3EAFB"/>
+      <polygon points="96,150 210,84 324,150" fill="#C8DCC0"/>
+      <rect x="178" y="118" width="64" height="10" rx="3" fill="#8B5A2B"/>
+      <rect x="186" y="100" width="48" height="20" rx="8" fill="#FFE4C4" stroke="#B8860B" stroke-width="2"/>
+      <circle cx="210" cy="96" r="9" fill="#F7E8A0" stroke="#B8860B" stroke-width="2"/>
+      <circle cx="150" cy="118" r="11" fill="#7B4BA6" opacity="0.55"/>
+      <circle cx="272" cy="118" r="11" fill="#5B8A5A" opacity="0.55"/>
+      <g fill="#B8860B">
+        <polygon points="70,30 73,38 81,38 74,43 77,51 70,46 63,51 66,43 59,38 67,38"/>
+        <polygon points="350,30 353,38 361,38 354,43 357,51 350,46 343,51 346,43 339,38 347,38"/>
+        <polygon points="310,58 312,64 318,64 313,68 315,74 310,70 305,74 307,68 302,64 308,64"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="intro">
+    O Advento é o tempo de preparar o coração para o Natal. <strong>Receba gratuitamente os dois materiais</strong> do canal Uma pausa para a Alma e viva os 25 dias até o Natal com a Palavra de Deus — sozinha, com a família, com quem você ama.
+  </p>
+
+  <div class="verse-box">
+    <p>“Porque vos nasceu hoje, na cidade de Davi, o Salvador, que é Cristo, o Senhor.”</p>
+    <p class="ref">Lucas 2:11</p>
+  </div>
+
+  <h2>Os dois materiais — gratuitos</h2>
+
+  <div class="cards">
+    <div class="card">
+      <span class="tag">Para você</span>
+      <h3>Devocional “A Caminho de Belém”</h3>
+      <p>25 devocionais de Natal para adultos, <span class="highlight">um para cada dia, de 1º a 25 de dezembro</span>, com versículo, reflexão e oração — do Gênesis a Belém.</p>
+      <p class="meta">Ebook em PDF • 78 páginas • letra grande</p>
+    </div>
+    <div class="card">
+      <span class="tag">Para a família</span>
+      <h3>Imprimível “Advento em Família”</h3>
+      <p>25 cartões de missão para recortar — <span class="highlight">um versículo e uma atividade por dia</span> — mais a Cartinha para Jesus. Monte a árvore de 25 envelopes com as crianças.</p>
+      <p class="meta">PDF para imprimir • 34 páginas A4 • com figuras</p>
+    </div>
+  </div>
+
+  <form id="lead-form" novalidate>
+    <h2>Receba os dois materiais grátis</h2>
+    <p class="form-sub">Preencha e os links de download aparecem na hora.</p>
+
+    <label for="nome">Seu nome *</label>
+    <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva">
+    <div class="error" id="erro-nome">Escreva o seu nome, por favor.</div>
+
+    <label for="whatsapp">Seu WhatsApp (telefone) *</label>
+    <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000">
+    <div class="error" id="erro-whatsapp">Confira o número com DDD, por favor. Ex.: (46) 99999-0000</div>
+
+    <label for="pedido">Pedido de oração <span class="optional">(opcional)</span></label>
+    <textarea id="pedido" name="pedido" placeholder="Escreva o nome de alguém para colocarmos em oração"></textarea>
+
+    <button type="submit" id="btn-enviar">Quero receber os dois materiais 🙏</button>
+    <p class="privacy">Seus dados serão usados só para enviar os materiais e para orarmos por você. Não compartilhamos com ninguém.</p>
+    <div class="form-error" id="form-error"></div>
+  </form>
+
+  <div id="success">
+    <div class="stars">✦ ✦ ✦</div>
+    <h2>Tudo certo! 🙏</h2>
+    <p>Seus materiais estão liberados. É só baixar:</p>
+    <a class="download-btn" href="ebook-a-caminho-de-belem.pdf" download>📖 Baixar o devocional “A Caminho de Belém” (PDF)</a>
+    <a class="download-btn gold" href="advento-em-familia-imprimivel.pdf" download>✂️ Baixar o imprimível “Advento em Família” (PDF)</a>
+    <p class="share-note">Envie esta página para alguém que precisa de oração neste Natal. 💛</p>
+    <p class="pix">Os materiais são gratuitos. Se eles abençoarem você, contribua com qualquer valor via Pix para manter este trabalho: <a href="https://nubank.com.br/cobrar/bz477/6afe4e62-11ff-46be-a1a7-13f26ae6de6c" target="_blank" rel="noopener">nubank.com.br/cobrar/bz477/6afe4e62-11ff-46be-a1a7-13f26ae6de6c</a></p>
+  </div>
+
+  <footer>
+    <span class="stars">✦ ✦ ✦</span>
+    <a href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">YouTube</a> •
+    <a href="https://www.instagram.com/umapausaparaaalma/" target="_blank" rel="noopener">Instagram</a> •
+    <a href="https://www.facebook.com/profile.php?id=61597143982496" target="_blank" rel="noopener">Facebook</a> •
+    <a href="https://www.tiktok.com/@umapausaparaaalma2" target="_blank" rel="noopener">TikTok</a> •
+    <a href="https://whatsapp.com/channel/0029VbDk7XU8PgsPRODKKF2M" target="_blank" rel="noopener">Canal no WhatsApp</a>
+    <br><br>
+    Uma pausa para a Alma • Oração da manhã e oração da noite com a Palavra de Deus narrada.
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO DO SUPABASE — PREENCHER ANTES DO DEPLOY
+   As chaves ficam no Secure Vault (nunca neste arquivo em
+   produção com valores reais commitados sem cuidado: o
+   SUPABASE_ANON_KEY é pública por desenho, mas preencha
+   sempre a partir do cofre, nunca colando chaves de serviço).
+   Passos: LEADS-SETUP.md
+   ============================================================ */
+const SUPABASE_URL = "https://SEU-PROJETO.supabase.co";   // ← trocar pela URL do projeto
+const SUPABASE_ANON_KEY = "SUA-CHAVE-ANONIMA";              // ← trocar pela chave anon (public)
+const TABELA_LEADS = "leads";
+
+const form = document.getElementById("lead-form");
+const nomeInput = document.getElementById("nome");
+const whatsappInput = document.getElementById("whatsapp");
+const pedidoInput = document.getElementById("pedido");
+const btnEnviar = document.getElementById("btn-enviar");
+const formError = document.getElementById("form-error");
+
+function soDigitos(valor) {
+  return (valor || "").replace(/\D/g, "");
+}
+
+/* Máscara (00) 00000-0000 enquanto digita */
+function mascaraTelefone(valor) {
+  const d = soDigitos(valor).slice(0, 11);
+  if (d.length === 0) return "";
+  if (d.length <= 2) return "(" + d;
+  if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+  if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+  return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+}
+
+function telefoneValido(valor) {
+  const d = soDigitos(valor);
+  if (d.length !== 10 && d.length !== 11) return false;
+  if (/^(\d)\1+$/.test(d)) return false; // todos os dígitos iguais
+  const ddd = parseInt(d.slice(0, 2), 10);
+  if (ddd < 11 || ddd > 99) return false;
+  return true;
+}
+
+function mostrarErro(id, mostrar) {
+  document.getElementById(id).style.display = mostrar ? "block" : "none";
+}
+
+whatsappInput.addEventListener("input", function () {
+  whatsappInput.value = mascaraTelefone(whatsappInput.value);
+  mostrarErro("erro-whatsapp", false);
+});
+nomeInput.addEventListener("input", function () {
+  mostrarErro("erro-nome", false);
+});
+
+function chavesConfiguradas() {
+  return SUPABASE_URL.indexOf("SEU-PROJETO") === -1
+      && SUPABASE_ANON_KEY.indexOf("SUA-CHAVE") === -1;
+}
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  formError.style.display = "none";
+
+  const nome = nomeInput.value.trim();
+  const whatsapp = whatsappInput.value.trim();
+  const pedido = pedidoInput.value.trim();
+
+  let ok = true;
+  if (nome.length < 2) { mostrarErro("erro-nome", true); ok = false; }
+  if (!telefoneValido(whatsapp)) { mostrarErro("erro-whatsapp", true); ok = false; }
+  if (!ok) return;
+
+  if (!chavesConfiguradas()) {
+    formError.textContent = "Esta página ainda está em configuração. Tente novamente em breve — e, se o problema continuar, fale com o canal Uma pausa para a Alma.";
+    formError.style.display = "block";
+    return;
+  }
+
+  btnEnviar.disabled = true;
+  btnEnviar.textContent = "Enviando... 🙏";
+
+  try {
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { error } = await supabase.from(TABELA_LEADS).insert([{
+      nome: nome,
+      whatsapp: soDigitos(whatsapp),
+      pedido_oracao: pedido || null,
+      origem: "pagina-advento"
+    }]);
+    if (error) throw error;
+
+    form.style.display = "none";
+    document.getElementById("success").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (e) {
+    console.error("Erro ao salvar o lead:", e);
+    formError.textContent = "Não foi possível salvar agora. Confira a conexão e tente novamente.";
+    formError.style.display = "block";
+    btnEnviar.disabled = false;
+    btnEnviar.textContent = "Quero receber os dois materiais 🙏";
+  }
+});
+</script>
+</body>
+</html>

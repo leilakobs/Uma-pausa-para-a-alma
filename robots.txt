@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /ebook-a-caminho-de-belem.pdf
+Disallow: /advento-em-familia-imprimivel.pdf
