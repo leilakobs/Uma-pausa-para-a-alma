@@ -7,31 +7,30 @@
 <meta name="description" content="Oração da manhã e oração da noite com a Palavra de Deus narrada. Salmos, devocionais e o programa de Advento A Caminho de Belém — reunidos num só lugar de paz e fé.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-  /* Identidade visual da CAPA DO CANAL: foto real em tela cheia,
-     véu escuro por trás do texto, texto branco com brilho,
-     dourado como destaque — o resto da página continua claro */
-  @font-face { font-family: "Caveat"; src: url("advento/fonts/Caveat.ttf") format("truetype"); font-weight: 600 700; font-display: swap; }
-  @font-face { font-family: "Patrick Hand"; src: url("advento/fonts/PatrickHand-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  /* Padrão editorial (ref.: feparahoje.com.br): container largo, tudo à
+     esquerda, muito espaço em branco, filete cinza fino entre as seções,
+     tipografia só por tamanho/peso/caixa-alta, paleta branco + preto +
+     cinza claro + dourado como único acento. O HERO segue o BANNER DO
+     CANAL (foto Pexels 11824478, título preto serifado, fita vermelha). */
   :root {
-    --roxo-escuro: #5B2A86;
-    --roxo: #7B4BA6;
-    --rosa: #C2185B;
-    --dourado: #B8860B;
-    --dourado-claro: #F7E8A0;
-    --borda-ouro: #E3C878;
-    --creme: #FFF8E7;
+    --preto: #1a1a1a;
     --tinta: #333333;
     --cinza: #666666;
-    --verde-suave: #C8DCC0;
-    --veu: #1a1025;
+    --cinza-claro: #f7f7f7;
+    --linha: #e5e5e5;
+    --dourado: #B8860B;
+    --dourado-texto: #8a6508;
+    --vermelho: #8B1A1A;
+    --erro: #B3261E;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "DejaVu Sans", Arial, sans-serif;
-    font-size: 18px; line-height: 1.6;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.6;
     color: var(--tinta); background: #ffffff;
+    overflow-x: hidden;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   /* HERO — no estilo do BANNER DO CANAL no YouTube: céu claro com cruz de
      madeira (Pexels 11824478, David González Jara), título PRETO em serifada
      grande, faixa vermelha. Véu CLARO e quente por cima da foto: o céu é
@@ -39,7 +38,7 @@
      (medido na zona do título). */
   header.hero {
     text-align: center;
-    padding: 64px 20px 60px;
+    padding: 72px 20px 64px;
     background-color: #fdf3d8;
     background-image:
       linear-gradient(rgba(255,246,220,.45), rgba(255,246,220,.30)),
@@ -61,189 +60,213 @@
   }
   header.hero .ribbon {
     display: inline-block;
-    background: #8B1A1A; color: #fff;
+    background: var(--vermelho); color: #fff;
     font-family: Georgia, "Times New Roman", serif;
     font-style: italic; font-size: 20px;
     padding: 10px 22px; border-radius: 4px; margin-bottom: 20px;
-    box-shadow: 0 4px 14px rgba(0,0,0,.35);
   }
   header.hero .subtitle {
-    font-size: 19px; color: #333; max-width: 560px; margin: 0 auto;
+    font-size: 18px; color: #333; max-width: 560px; margin: 0 auto;
     text-shadow: 0 1px 0 rgba(255,255,255,.7);
   }
-  header.hero .btn {
-    background: var(--dourado);
-    box-shadow: 0 4px 14px rgba(0,0,0,.3);
-  }
-  header.hero .btn.ghost {
-    background: transparent; color: #1a1a1a;
-    border: 2px solid #1a1a1a;
-    box-shadow: none;
-  }
-  .stars { color: var(--dourado); font-size: 22px; letter-spacing: 10px; }
-  .intro { text-align: center; font-size: 19px; margin: 14px 0 24px; }
-  .intro strong { color: var(--roxo-escuro); }
-  .hero-btns { text-align: center; margin-bottom: 34px; }
+  .hero-btns { text-align: center; margin-top: 24px; }
   .btn {
     display: inline-block; text-decoration: none; text-align: center;
-    font-family: "Patrick Hand", cursive; font-size: 22px; color: #fff;
-    background: var(--roxo-escuro); border-radius: 999px; padding: 14px 28px;
-    margin: 6px;
+    font-family: inherit; font-size: 16px; font-weight: 700; letter-spacing: .2px;
+    color: #fff; background: var(--dourado); border: none; border-radius: 999px;
+    padding: 13px 26px; margin: 6px; cursor: pointer;
   }
   .btn:hover { opacity: .9; }
-  .btn.gold { background: var(--dourado); }
+  .btn.dark { background: var(--preto); }
   .btn.ghost {
-    background: #fff; color: var(--roxo-escuro);
-    border: 2px solid var(--roxo-escuro);
+    background: transparent; color: var(--preto);
+    border: 1.5px solid var(--preto);
   }
+  .stars { color: var(--dourado); font-size: 14px; letter-spacing: 8px; }
   .stats {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    background: var(--creme); border: 2px solid var(--borda-ouro); border-radius: 16px; padding: 22px;
-    text-align: center; margin-bottom: 36px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha);
+    padding: 28px 0; text-align: center; margin: 48px 0 64px;
   }
-  @media (min-width: 640px) { .stats { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } }
   .stats .num {
-    font-family: "Caveat", cursive; font-size: 40px; font-weight: 700;
-    color: var(--roxo-escuro); line-height: 1;
+    font-size: 36px; font-weight: 800;
+    color: var(--preto); line-height: 1;
   }
-  .stats .lbl { font-size: 15px; color: var(--cinza); }
-  section { margin-bottom: 40px; }
-  h2 {
-    font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 700;
-    color: #1a1a1a; text-align: center; margin-bottom: 6px;
+  .stats .lbl {
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--cinza); margin-top: 6px;
   }
-  h2::after {
-    content: ""; display: block; width: 64px; height: 3px;
-    background: var(--dourado); border-radius: 2px; margin: 8px auto 0;
+  section { margin-bottom: 72px; }
+  section > h2 {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 15px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--preto); text-align: left; margin-bottom: 10px;
   }
-  .section-sub { text-align: center; color: var(--cinza); margin-bottom: 20px; }
+  section > h2::after { content: ""; flex: 1; height: 1px; background: var(--linha); }
   .kicker {
-    text-align: center; font-family: "Patrick Hand", cursive; font-size: 18px;
-    color: var(--dourado); letter-spacing: 2px; text-transform: uppercase;
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--cinza); text-align: left; margin-bottom: 8px;
   }
-  .cards { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .section-sub { color: var(--cinza); font-size: 15px; margin-bottom: 28px; text-align: left; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 32px 28px; }
   @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
-  .card {
-    border: 2px solid var(--borda-ouro); border-radius: 16px; padding: 22px;
-    background: #fff;
-  }
+  @media (min-width: 900px) { .cards { grid-template-columns: 1fr 1fr 1fr; } }
+  .card { background: #fff; }
   .card .tag {
-    display: inline-block; font-family: "Patrick Hand", cursive; font-size: 17px;
-    background: var(--dourado-claro); color: var(--roxo-escuro);
-    border-radius: 999px; padding: 2px 14px; margin-bottom: 10px;
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--cinza); margin-bottom: 6px;
   }
   .card h3 {
-    font-family: "Caveat", cursive; font-size: 32px; font-weight: 700;
-    color: var(--roxo-escuro); line-height: 1.1; margin-bottom: 8px;
+    font-size: 20px; font-weight: 700;
+    color: var(--preto); line-height: 1.25; margin-bottom: 8px;
   }
-  .card h3 a { color: var(--roxo-escuro); text-decoration: none; }
-  .card p { font-size: 17px; color: var(--tinta); }
-  .card .meta { font-size: 15px; color: var(--cinza); margin-top: 10px; }
-  .card .highlight { background: var(--dourado-claro); padding: 0 4px; border-radius: 4px; }
+  .card h3 a { color: var(--preto); text-decoration: none; }
+  .card h3 a:hover { color: var(--dourado-texto); }
+  .card p { font-size: 15px; color: #555555; }
+  .card .meta { font-size: 13px; color: var(--cinza); margin-top: 10px; }
+  .card .highlight { background: #fdf3d8; padding: 0 3px; border-radius: 3px; }
   .card .more {
-    display: inline-block; margin-top: 12px; font-weight: 700;
-    color: var(--roxo-escuro); text-decoration: none;
+    display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 700;
+    color: var(--dourado-texto); text-decoration: none;
   }
-  .verse-box {
-    background: var(--creme); border-radius: 14px; padding: 18px 22px;
-    text-align: center; margin: 0 0 34px;
-  }
-  .verse-box p { font-style: italic; }
-  .verse-box .ref { font-weight: 700; color: var(--dourado); font-style: normal; margin-top: 6px; }
   .advento {
-    background: var(--creme); border: 2px solid var(--dourado);
-    border-radius: 16px; padding: 28px 24px; text-align: center;
+    background: var(--cinza-claro); border-radius: 10px; padding: 36px 32px; text-align: left;
   }
-  .advento h2 { margin-bottom: 8px; }
-  .advento p { font-size: 18px; margin-bottom: 8px; }
+  .advento .stars { display: block; margin-bottom: 12px; }
+  .advento h2 {
+    font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700;
+    color: var(--preto); margin-bottom: 10px;
+  }
+  .advento p { font-size: 16px; margin-bottom: 8px; }
   .advento ul {
-    list-style: none; text-align: left; max-width: 480px;
-    margin: 14px auto 18px; font-size: 17px;
+    list-style: none; margin: 16px 0 18px; font-size: 16px;
   }
   .advento ul li { margin: 6px 0; }
   .advento ul li::before { content: "✦ "; color: var(--dourado); }
-  .advento .meta { font-size: 15px; color: var(--cinza); margin-bottom: 18px; }
-  .advento-opcoes { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; text-align: left; }
+  .advento .meta { font-size: 14px; color: var(--cinza); margin-bottom: 18px; }
+  .advento-opcoes { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0 24px; }
   @media (min-width: 640px) { .advento-opcoes { grid-template-columns: 1fr 1fr; } }
-  .advento-opcao { background: #fff; border: 2px solid var(--borda-ouro); border-radius: 14px; padding: 18px; text-align: center; }
-  .advento-opcao h3 { font-family: "Caveat", cursive; font-size: 28px; font-weight: 700; color: var(--roxo-escuro); line-height: 1.1; margin-bottom: 6px; }
-  .advento-opcao p { font-size: 16px; margin-bottom: 12px; }
+  .advento-opcao { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 22px; }
+  .advento-opcao h3 { font-size: 18px; font-weight: 700; color: var(--preto); line-height: 1.25; margin-bottom: 6px; }
+  .advento-opcao p { font-size: 15px; color: #555555; margin-bottom: 14px; }
+  .advento-opcao .btn { margin: 0; }
   .recent { list-style: none; }
   .recent li {
-    border-bottom: 1px solid var(--borda-ouro); padding: 14px 4px;
-    display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+    border-bottom: 1px solid var(--linha); padding: 16px 0;
+    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
   }
   .recent li:last-child { border-bottom: none; }
   .recent a {
-    color: var(--roxo-escuro); font-weight: 700; text-decoration: none;
-    font-size: 18px;
+    color: var(--preto); font-weight: 700; text-decoration: none;
+    font-size: 17px;
   }
-  .recent .date { font-size: 15px; color: var(--cinza); white-space: nowrap; }
+  .recent a:hover { color: var(--dourado-texto); }
+  .recent .date {
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--cinza); white-space: nowrap;
+  }
+  .videos-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 900px) { .videos-grid { grid-template-columns: 1fr 1fr 1fr; } }
   .video {
     position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
-    border-radius: 16px; margin: 0 0 20px;
+    border-radius: 8px;
   }
   .video iframe {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
   }
-  .consent {
-    display: flex; gap: 10px; align-items: flex-start; text-align: left;
-    font-weight: 400; font-size: 16px; margin: 18px 0 0; cursor: pointer;
+  /* Faixa de newsletter em largura total (fundo cinza claro, conteúdo central) */
+  section.newsletter {
+    background: var(--cinza-claro);
+    margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+    padding: 64px 24px; margin-bottom: 72px;
   }
-  .consent input { width: auto; margin-top: 4px; flex-shrink: 0; }
   form.resumo {
-    background: var(--creme); border: 2px solid var(--dourado); border-radius: 16px; padding: 28px 24px;
-    text-align: center;
+    max-width: 720px; margin: 0 auto; background: transparent;
+    border: none; padding: 0; text-align: left;
   }
-  form.resumo h2 { margin-bottom: 6px; }
-  form.resumo .form-sub { color: var(--cinza); margin-bottom: 8px; }
+  form.resumo h2 {
+    font-size: 24px; font-weight: 800; color: var(--preto);
+    text-align: center; margin-bottom: 8px; line-height: 1.25;
+  }
+  form.resumo .form-sub { color: var(--cinza); margin-bottom: 20px; text-align: center; font-size: 15px; }
   form.resumo ul {
-    list-style: none; text-align: left; max-width: 460px;
-    margin: 12px auto 20px; font-size: 16px; color: var(--tinta);
+    list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 8px 28px; margin: 0 0 28px; font-size: 14px; color: var(--tinta);
   }
-  form.resumo ul li { margin: 4px 0; }
+  form.resumo ul li { margin: 0; }
   form.resumo ul li::before { content: "✓ "; color: var(--dourado); font-weight: 700; }
+  .form-row { display: grid; grid-template-columns: 1fr; gap: 0 20px; }
+  @media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
   form.resumo label {
-    display: block; font-weight: 700; margin: 14px 0 6px;
-    color: var(--roxo-escuro); text-align: left;
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin: 16px 0 6px; color: var(--cinza);
   }
   form.resumo input {
-    width: 100%; font-family: inherit; font-size: 18px; color: var(--tinta);
-    border: 2px solid #ddd; border-radius: 10px; padding: 12px 14px; background: #fff;
+    width: 100%; font-family: inherit; font-size: 16px; color: var(--tinta);
+    border: 1px solid #ddd; border-radius: 8px; padding: 13px 14px; background: #fff;
   }
-  form.resumo input:focus { outline: none; border-color: var(--roxo); }
-  form.resumo .error { color: var(--rosa); font-size: 15px; margin-top: 4px; display: none; text-align: left; }
+  form.resumo input:focus { outline: none; border-color: var(--dourado); }
+  form.resumo .error { color: var(--erro); font-size: 14px; margin-top: 4px; display: none; }
+  form.resumo label.consent {
+    display: flex; gap: 10px; align-items: flex-start; text-transform: none;
+    letter-spacing: 0; font-weight: 400; font-size: 14px; color: #555555;
+    margin: 18px 0 0; cursor: pointer;
+  }
+  form.resumo .consent input { width: auto; margin-top: 3px; flex-shrink: 0; }
   form.resumo button[type="submit"] {
-    width: 100%; margin-top: 22px; font-family: "Patrick Hand", cursive;
-    font-size: 24px; color: #fff; background: var(--roxo-escuro);
-    border: none; border-radius: 999px; padding: 14px 20px; cursor: pointer;
+    width: 100%; margin-top: 24px; font-family: inherit;
+    font-size: 17px; font-weight: 700; color: #fff; background: var(--dourado);
+    border: none; border-radius: 999px; padding: 15px 20px; cursor: pointer;
   }
-  form.resumo button[type="submit"]:hover { background: var(--roxo); }
+  form.resumo button[type="submit"]:hover { opacity: .9; }
   form.resumo button[type="submit"]:disabled { opacity: .6; cursor: wait; }
-  form.resumo .privacy { text-align: center; font-size: 15px; color: var(--cinza); margin-top: 12px; }
+  form.resumo .privacy { text-align: center; font-size: 13px; color: var(--cinza); margin-top: 14px; }
   form.resumo .form-error {
-    display: none; background: #FDECEA; color: #8B1A1A; border-radius: 10px;
-    padding: 12px 14px; margin-top: 16px; font-size: 16px; text-align: center;
+    display: none; background: #FDECEA; color: var(--erro); border-radius: 8px;
+    padding: 12px 14px; margin-top: 16px; font-size: 15px; text-align: center;
   }
-  #resumo-ok { display: none; text-align: center; }
-  #resumo-ok h2 { color: var(--roxo-escuro); }
-  .about p { text-align: center; font-size: 18px; margin-bottom: 14px; }
-  .about p strong { color: var(--roxo-escuro); }
-  .links { text-align: center; }
-  .links .btn { display: block; margin: 12px 0; }
-  @media (min-width: 640px) {
-    .links .btn { display: inline-block; margin: 6px; }
+  #resumo-ok { display: none; max-width: 720px; margin: 0 auto; text-align: center; }
+  #resumo-ok h2 { font-size: 24px; font-weight: 800; color: var(--preto); margin-bottom: 8px; }
+  #resumo-ok p { color: var(--cinza); }
+  .about p { font-size: 16px; margin-bottom: 14px; }
+  .about p strong { color: var(--preto); }
+  .verse-box {
+    border-left: 3px solid var(--dourado); background: none; border-radius: 0;
+    padding: 4px 0 4px 20px; text-align: left; margin: 28px 0;
   }
-  footer { text-align: center; font-size: 16px; color: var(--cinza); margin-top: 36px; }
-  footer a { color: var(--roxo-escuro); text-decoration: none; margin: 0 6px; }
-  footer .stars { display: block; margin-bottom: 10px; }
+  .verse-box p {
+    font-family: Georgia, "Times New Roman", serif; font-style: italic;
+    font-size: 20px; color: var(--preto);
+  }
+  .verse-box .ref {
+    font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--cinza); font-style: normal; margin-top: 8px;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .links .btn { margin: 0; }
+  footer {
+    background: #111111; color: #999999;
+    margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+    padding: 56px 24px 44px; text-align: center; font-size: 15px;
+  }
+  footer .footer-title {
+    font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700;
+    letter-spacing: 2px; color: #ffffff; margin-bottom: 10px;
+  }
+  footer .footer-tag { color: #aaaaaa; margin-bottom: 24px; }
+  footer a { color: #cccccc; text-decoration: none; margin: 0 10px; }
+  footer a:hover { color: #ffffff; }
+  footer .stars { display: block; margin-bottom: 16px; }
   @media (max-width: 480px) {
-    h1 { font-size: 44px; }
     header.hero .banner-title { font-size: 40px; letter-spacing: 2px; }
     header.hero .ribbon { font-size: 17px; padding: 8px 14px; }
     header.hero { padding: 48px 20px 44px; }
-    h2 { font-size: 30px; }
-    body { font-size: 17px; }
+    section > h2 { font-size: 14px; letter-spacing: 2px; }
+    .advento { padding: 28px 20px; }
+    .advento h2 { font-size: 26px; }
+    section.newsletter { padding: 48px 20px; }
+    footer .footer-title { font-size: 22px; }
   }
 </style>
 </head>
@@ -254,7 +277,7 @@
   <div class="banner-sub">ORAÇÕES • REFLEXÕES • PALAVRA DE DEUS</div>
   <div class="ribbon">Um canal de orações e esperança para fortalecer a sua fé!</div>
   <div class="subtitle">A oração da manhã e a oração da noite com a Palavra de Deus narrada — e o programa especial de Advento — reunidos num só lugar de paz e fé.</div>
-  <div class="hero-btns" style="margin-top: 22px;">
+  <div class="hero-btns">
     <a class="btn" href="#oracoes">Explorar Orações</a>
     <a class="btn ghost" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Ver Vídeos do Canal</a>
   </div>
@@ -273,17 +296,19 @@
     <div class="kicker">Canal no YouTube</div>
     <h2>Vídeos do Canal</h2>
     <p class="section-sub">Acompanhe as orações em vídeo, com narração e imagens que tocam o coração. Inscreva-se e ative o sininho para não perder nenhuma oração. 🔔</p>
-    <div class="video">
-      <iframe src="https://www.youtube.com/embed/_rl_kP9OByE" title="Salmo 133 — Oração da Manhã" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
-    <div class="video">
-      <iframe src="https://www.youtube.com/embed/uVJoOHjUAAw" title="Oração da Noite 30" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
-    <div class="video">
-      <iframe src="https://www.youtube.com/embed/9wS8c4IUtdA" title="Advento 1 — Esperança" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <div class="videos-grid">
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/_rl_kP9OByE" title="Salmo 133 — Oração da Manhã" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/uVJoOHjUAAw" title="Oração da Noite 30" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/9wS8c4IUtdA" title="Advento 1 — Esperança" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
     </div>
     <div style="text-align:center; margin-top: 22px;">
-      <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Ver Todos os Vídeos no YouTube</a>
+      <a class="btn dark" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Ver Todos os Vídeos no YouTube</a>
     </div>
   </section>
 
@@ -292,9 +317,9 @@
     <p class="section-sub">Siga o canal nas redes e não perca nenhuma oração nova 🙏</p>
     <div class="links">
       <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">▶️ YouTube</a>
-      <a class="btn gold" href="https://www.instagram.com/umapausaparaaalma/" target="_blank" rel="noopener">📷 Instagram</a>
+      <a class="btn" href="https://www.instagram.com/umapausaparaaalma/" target="_blank" rel="noopener">📷 Instagram</a>
       <a class="btn" href="https://www.facebook.com/profile.php?id=61597143982496" target="_blank" rel="noopener">💙 Facebook</a>
-      <a class="btn gold" href="https://linktr.ee/umapausaparaaalma" target="_blank" rel="noopener">🔗 Todos os links</a>
+      <a class="btn" href="https://linktr.ee/umapausaparaaalma" target="_blank" rel="noopener">🔗 Todos os links</a>
     </div>
   </section>
 
@@ -314,15 +339,15 @@
         <div class="advento-opcao">
           <h3>Para fazer com a família</h3>
           <p><strong>Devocional “A Caminho de Belém”</strong> — 25 devocionais, um por dia, de 1º a 25 de dezembro.</p>
-          <a class="btn gold" href="advento/">Baixar o devocional 🙏</a>
+          <a class="btn" href="advento/">Baixar o devocional 🙏</a>
         </div>
         <div class="advento-opcao">
           <h3>Para fazer com os filhos/netos</h3>
           <p><strong>Imprimível “Advento em Família”</strong> — 25 cartões de missão para recortar + Cartinha para Jesus.</p>
-          <a class="btn gold" href="advento/">Baixar o imprimível 🙏</a>
+          <a class="btn" href="advento/">Baixar o imprimível 🙏</a>
         </div>
       </div>
-      <a class="btn" href="https://www.youtube.com/playlist?list=PLaFdHe5om0KE" target="_blank" rel="noopener">Assistir ao Programa</a>
+      <a class="btn dark" href="https://www.youtube.com/playlist?list=PLaFdHe5om0KE" target="_blank" rel="noopener">Assistir ao Programa</a>
     </div>
   </section>
 
@@ -369,7 +394,7 @@
       </div>
     </div>
 
-    <h2 style="margin-top: 34px;">Por tema</h2>
+    <h2 style="margin-top: 56px;">Por tema</h2>
     <p class="section-sub">Orações para ler no site, com o texto completo e a oração guiada.</p>
     <div class="cards">
       <div class="card">
@@ -444,9 +469,8 @@
     </ul>
   </section>
 
-  <section>
+  <section class="newsletter">
     <form class="resumo" id="resumo-form" novalidate>
-      <div class="stars">✦ ✦ ✦</div>
       <h2>Receba o resumo semanal de orações</h2>
       <p class="form-sub">Cadastre-se gratuitamente para receber, uma vez por semana, as orações publicadas na semana anterior.</p>
       <ul>
@@ -454,20 +478,25 @@
         <li>Links para ler cada publicação</li>
         <li>Descadastro disponível em cada e-mail</li>
       </ul>
-      <label for="resumo-nome">Seu nome *</label>
-      <input type="text" id="resumo-nome" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva">
-      <div class="error" id="erro-resumo-nome">Escreva o seu nome, por favor.</div>
-      <label for="resumo-email">Seu e-mail *</label>
-      <input type="email" id="resumo-email" name="email" autocomplete="email" placeholder="Seu melhor e-mail...">
-      <div class="error" id="erro-resumo-email">Confira o seu e-mail, por favor.</div>
+      <div class="form-row">
+        <div>
+          <label for="resumo-nome">Seu nome *</label>
+          <input type="text" id="resumo-nome" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva">
+          <div class="error" id="erro-resumo-nome">Escreva o seu nome, por favor.</div>
+        </div>
+        <div>
+          <label for="resumo-email">Seu e-mail *</label>
+          <input type="email" id="resumo-email" name="email" autocomplete="email" placeholder="Seu melhor e-mail...">
+          <div class="error" id="erro-resumo-email">Confira o seu e-mail, por favor.</div>
+        </div>
+      </div>
       <label class="consent" for="resumo-consent"><input type="checkbox" id="resumo-consent" name="consent"> Concordo em receber o boletim semanal e posso me descadastrar a qualquer momento.</label>
       <div class="error" id="erro-resumo-consent">Para receber o resumo, marque o consentimento, por favor.</div>
       <button type="submit" id="btn-resumo">Quero receber o resumo semanal 🙏</button>
       <p class="privacy">Seu e-mail será usado só para enviar o resumo semanal. Não compartilhamos com ninguém.</p>
       <div class="form-error" id="resumo-error"></div>
     </form>
-    <div id="resumo-ok" class="verse-box">
-      <div class="stars">✦ ✦ ✦</div>
+    <div id="resumo-ok">
       <h2>Inscrição confirmada! 🙏</h2>
       <p>Você vai receber o resumo das orações toda semana no seu e-mail. Que Deus abençoe você e a sua família. 💛</p>
     </div>
@@ -476,9 +505,9 @@
   <section>
     <div class="kicker">Fique por dentro</div>
     <h2>Receba nossas notificações</h2>
-    <p style="text-align:center;">Inscreva-se no canal e ative o sininho para ser avisado sempre que uma oração nova for publicada — de manhã e à noite, todos os dias.</p>
-    <div style="text-align:center; margin-top: 18px;">
-      <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se no YouTube</a>
+    <p style="text-align:left;">Inscreva-se no canal e ative o sininho para ser avisado sempre que uma oração nova for publicada — de manhã e à noite, todos os dias.</p>
+    <div style="margin-top: 18px;">
+      <a class="btn dark" href="https://www.youtube.com/@UmapausaparaaAlmabr?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se no YouTube</a>
     </div>
   </section>
 
@@ -495,8 +524,8 @@
 
   <footer>
     <span class="stars">✦ ✦ ✦</span>
-    Uma pausa para a Alma • Oração da manhã e oração da noite com a Palavra de Deus narrada.
-    <br><br>
+    <div class="footer-title">UMA PAUSA PARA A ALMA</div>
+    <p class="footer-tag">Oração da manhã e oração da noite com a Palavra de Deus narrada.</p>
     <a href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">YouTube</a> •
     <a href="https://www.instagram.com/umapausaparaaalma/" target="_blank" rel="noopener">Instagram</a> •
     <a href="https://www.facebook.com/profile.php?id=61597143982496" target="_blank" rel="noopener">Facebook</a> •
