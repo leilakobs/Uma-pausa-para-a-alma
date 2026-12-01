@@ -206,7 +206,12 @@
     width: 100%; font-family: inherit; font-size: 16px; color: var(--tinta);
     border: 1px solid #ddd; border-radius: 8px; padding: 13px 14px; background: #fff;
   }
-  form.resumo input:focus { outline: none; border-color: var(--dourado); }
+  form.resumo textarea {
+    width: 100%; font-family: inherit; font-size: 16px; color: var(--tinta);
+    border: 1px solid #ddd; border-radius: 8px; padding: 13px 14px; background: #fff;
+    resize: vertical; min-height: 78px;
+  }
+  form.resumo input:focus, form.resumo textarea:focus { outline: none; border-color: var(--dourado); }
   form.resumo .error { color: var(--erro); font-size: 14px; margin-top: 4px; display: none; }
   form.resumo label.consent {
     display: flex; gap: 10px; align-items: flex-start; text-transform: none;
@@ -490,6 +495,10 @@
           <div class="error" id="erro-resumo-email">Confira o seu e-mail, por favor.</div>
         </div>
       </div>
+      <div>
+        <label for="resumo-pedido">Seu pedido de oração (opcional)</label>
+        <textarea id="resumo-pedido" name="pedido_oracao" rows="3" placeholder="Escreva aqui o seu pedido de oração... (opcional)"></textarea>
+      </div>
       <label class="consent" for="resumo-consent"><input type="checkbox" id="resumo-consent" name="consent"> Concordo em receber o boletim semanal e posso me descadastrar a qualquer momento.</label>
       <div class="error" id="erro-resumo-consent">Para receber o resumo, marque o consentimento, por favor.</div>
       <button type="submit" id="btn-resumo">Quero receber o resumo semanal 🙏</button>
@@ -544,6 +553,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const resumoForm = document.getElementById("resumo-form");
 const resumoNome = document.getElementById("resumo-nome");
 const resumoEmail = document.getElementById("resumo-email");
+const resumoPedido = document.getElementById("resumo-pedido");
 const resumoConsent = document.getElementById("resumo-consent");
 const resumoBtn = document.getElementById("btn-resumo");
 const resumoError = document.getElementById("resumo-error");
@@ -576,6 +586,7 @@ resumoForm.addEventListener("submit", async function (ev) {
     const { error } = await supabase.from("leads").insert([{
       nome: resumoNome.value.trim(),
       email: resumoEmail.value.trim(),
+      pedido_oracao: (resumoPedido.value || "").trim() || null,
       origem: "resumo-semanal"
     }]);
     if (error) throw error;
