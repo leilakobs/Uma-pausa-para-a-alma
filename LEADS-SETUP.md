@@ -35,13 +35,15 @@ Contas em **leilakobs@gmail.com** — vão servir de suporte para projetos futur
 ## Estrutura do projeto
 
 ```
-captura-leads/
-├── index.html                          ← página (HTML + CSS + JS em um só arquivo)
-├── fonts/                                ← Caveat + Patrick Hand (OFL, auto-hospedadas)
-│   ├── Caveat.ttf
-│   └── PatrickHand-Regular.ttf
-├── ebook-a-caminho-de-belem.pdf        ← devocional adultos (78 pp)
-├── advento-em-familia-imprimivel.pdf   ← imprimível família (34 pp)
+captura-leads/                          ← fonte local (o repositório espelha esta estrutura)
+├── index.html                          ← HOMEPAGE do canal (raiz do site)
+├── advento/
+│   ├── index.html                      ← página de captura do Advento (HTML + CSS + JS em um só arquivo)
+│   ├── fonts/                          ← Caveat + Patrick Hand (OFL, auto-hospedadas)
+│   │   ├── Caveat.ttf
+│   │   └── PatrickHand-Regular.ttf
+│   ├── ebook-a-caminho-de-belem.pdf    ← devocional adultos (78 pp)
+│   └── advento-em-familia-imprimivel.pdf ← imprimível família (34 pp)
 ├── leads.sql                           ← schema da tabela `leads`
 ├── robots.txt                          ← PDFs fora de buscadores
 ├── _headers                            ← Netlify: PDFs com noindex
