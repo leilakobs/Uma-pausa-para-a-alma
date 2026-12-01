@@ -157,6 +157,11 @@
   .advento ul li { margin: 6px 0; }
   .advento ul li::before { content: "✦ "; color: var(--dourado); }
   .advento .meta { font-size: 15px; color: var(--cinza); margin-bottom: 18px; }
+  .advento-opcoes { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; text-align: left; }
+  @media (min-width: 640px) { .advento-opcoes { grid-template-columns: 1fr 1fr; } }
+  .advento-opcao { background: #fff; border: 2px solid var(--borda-ouro); border-radius: 14px; padding: 18px; text-align: center; }
+  .advento-opcao h3 { font-family: "Caveat", cursive; font-size: 28px; font-weight: 700; color: var(--roxo-escuro); line-height: 1.1; margin-bottom: 6px; }
+  .advento-opcao p { font-size: 16px; margin-bottom: 12px; }
   .recent { list-style: none; }
   .recent li {
     border-bottom: 1px solid var(--borda-ouro); padding: 14px 4px;
@@ -256,6 +261,63 @@
     <div><div class="num">277</div><div class="lbl">inscritos no YouTube</div></div>
     <div><div class="num">100%</div><div class="lbl">gratuito</div></div>
   </div>
+
+  <section id="videos">
+    <div class="kicker">Canal no YouTube</div>
+    <h2>Vídeos do Canal</h2>
+    <p class="section-sub">Acompanhe as orações em vídeo, com narração e imagens que tocam o coração. Inscreva-se e ative o sininho para não perder nenhuma oração. 🔔</p>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/_rl_kP9OByE" title="Salmo 133 — Oração da Manhã" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/uVJoOHjUAAw" title="Oração da Noite 30" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/9wS8c4IUtdA" title="Advento 1 — Esperança" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div style="text-align:center; margin-top: 22px;">
+      <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Ver Todos os Vídeos no YouTube</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Acompanhe o canal</h2>
+    <p class="section-sub">Siga o canal nas redes e não perca nenhuma oração nova 🙏</p>
+    <div class="links">
+      <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a class="btn gold" href="https://www.instagram.com/umapausaparaaalma/" target="_blank" rel="noopener">📷 Instagram</a>
+      <a class="btn" href="https://www.facebook.com/profile.php?id=61597143982496" target="_blank" rel="noopener">💙 Facebook</a>
+      <a class="btn gold" href="https://linktr.ee/umapausaparaaalma" target="_blank" rel="noopener">🔗 Todos os links</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="advento">
+      <div class="stars">✦ ✦ ✦</div>
+      <div class="kicker">Programa em destaque</div>
+      <h2>A Caminho de Belém</h2>
+      <p><strong>25 dias até o Natal</strong> — o programa especial de Advento do canal: um devocional por dia, de 1º a 25 de dezembro, do Gênesis a Belém, com os 5 longos de Advento aos domingos.</p>
+      <ul>
+        <li>Um devocional novo todos os dias, às 19h</li>
+        <li>5 longos de Advento em estreia, aos domingos às 18h</li>
+        <li>Materiais gratuitos para baixar e viver o Natal em família</li>
+      </ul>
+      <p class="meta">Episódio mais recente: Advento 1 — Esperança (29/11)</p>
+      <div class="advento-opcoes">
+        <div class="advento-opcao">
+          <h3>Para fazer com a família</h3>
+          <p><strong>Devocional “A Caminho de Belém”</strong> — 25 devocionais, um por dia, de 1º a 25 de dezembro.</p>
+          <a class="btn gold" href="advento/">Baixar o devocional 🙏</a>
+        </div>
+        <div class="advento-opcao">
+          <h3>Para fazer com os filhos/netos</h3>
+          <p><strong>Imprimível “Advento em Família”</strong> — 25 cartões de missão para recortar + Cartinha para Jesus.</p>
+          <a class="btn gold" href="advento/">Baixar o imprimível 🙏</a>
+        </div>
+      </div>
+      <a class="btn" href="https://www.youtube.com/playlist?list=PLaFdHe5om0KE" target="_blank" rel="noopener">Assistir ao Programa</a>
+    </div>
+  </section>
 
   <section id="oracoes">
     <div class="kicker">Navegue por tema</div>
@@ -363,42 +425,6 @@
   </section>
 
   <section>
-    <div class="kicker">Canal no YouTube</div>
-    <h2>Vídeos do Canal</h2>
-    <p class="section-sub">Acompanhe as orações em vídeo, com narração e imagens que tocam o coração. Inscreva-se e ative o sininho para não perder nenhuma oração. 🔔</p>
-    <div class="video">
-      <iframe src="https://www.youtube.com/embed/_rl_kP9OByE" title="Salmo 133 — Oração da Manhã" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
-    <div class="video">
-      <iframe src="https://www.youtube.com/embed/uVJoOHjUAAw" title="Oração da Noite 30" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
-    <div class="video">
-      <iframe src="https://www.youtube.com/embed/9wS8c4IUtdA" title="Advento 1 — Esperança" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
-    <div style="text-align:center; margin-top: 22px;">
-      <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Ver Todos os Vídeos no YouTube</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="advento">
-      <div class="stars">✦ ✦ ✦</div>
-      <div class="kicker">Programa em destaque</div>
-      <h2>A Caminho de Belém</h2>
-      <p><strong>25 dias até o Natal</strong> — o programa especial de Advento do canal: um devocional por dia, de 1º a 25 de dezembro, do Gênesis a Belém, com os 5 longos de Advento aos domingos.</p>
-      <ul>
-        <li>Um devocional novo todos os dias, às 19h</li>
-        <li>5 longos de Advento em estreia, aos domingos às 18h</li>
-        <li>Materiais gratuitos para baixar e viver o Natal em família</li>
-      </ul>
-      <p class="meta">Episódio mais recente: Advento 1 — Esperança (29/11)</p>
-      <a class="btn gold" href="advento/">Baixar os materiais gratuitos 🙏</a>
-      &nbsp;
-      <a class="btn" href="https://www.youtube.com/playlist?list=PLaFdHe5om0KE" target="_blank" rel="noopener">Assistir ao Programa</a>
-    </div>
-  </section>
-
-  <section>
     <div class="kicker">Todas as orações</div>
     <h2>Orações Recentes</h2>
     <p class="section-sub">Novas orações publicadas para fortalecer a sua fé dia após dia.</p>
@@ -457,16 +483,6 @@
     <div class="verse-box">
       <p>“O Senhor é o meu pastor; nada me faltará.”</p>
       <p class="ref">Salmo 23:1</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Acompanhe o canal</h2>
-    <div class="links">
-      <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">▶️ YouTube</a>
-      <a class="btn gold" href="https://www.instagram.com/umapausaparaaalma/" target="_blank" rel="noopener">📷 Instagram</a>
-      <a class="btn" href="https://www.facebook.com/profile.php?id=61597143982496" target="_blank" rel="noopener">💙 Facebook</a>
-      <a class="btn gold" href="https://linktr.ee/umapausaparaaalma" target="_blank" rel="noopener">🔗 Todos os links</a>
     </div>
   </section>
 
