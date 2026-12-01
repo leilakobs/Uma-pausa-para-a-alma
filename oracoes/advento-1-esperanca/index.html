@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advento 1 — Esperança: A Primeira Promessa | Uma pausa para a Alma</title>
+<meta name="description" content="Advento 1 — Esperança: a primeira promessa, feita no Éden, e o menino prometido, anunciado por Isaías. Leitura, reflexão e oração guiada.">
+<style>
+  /* Identidade visual do canal: minimalista, fundo branco e limpo,
+     aquarela suave do presépio, destaques pêssego/dourado, letra manuscrita */
+  @font-face { font-family: "Caveat"; src: url("../../advento/fonts/Caveat.ttf") format("truetype"); font-weight: 600 700; font-display: swap; }
+  @font-face { font-family: "Patrick Hand"; src: url("../../advento/fonts/PatrickHand-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  :root {
+    --roxo-escuro: #5B2A86;
+    --roxo: #7B4BA6;
+    --rosa: #C2185B;
+    --dourado: #B8860B;
+    --dourado-claro: #F7E8A0;
+    --pessego: #FFE4C4;
+    --creme: #FFF8E7;
+    --tinta: #333333;
+    --cinza: #666666;
+    --verde-suave: #C8DCC0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 18px; line-height: 1.6;
+    color: var(--tinta); background: #ffffff;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
+  header { text-align: center; padding: 36px 0 8px; }
+  .stars { color: var(--dourado); font-size: 22px; letter-spacing: 10px; }
+  .brand {
+    font-family: "Caveat", cursive; font-size: 30px; font-weight: 700;
+    color: var(--roxo); margin-top: 6px;
+  }
+  h1 {
+    font-family: "Caveat", cursive; font-size: 52px; font-weight: 700;
+    color: var(--roxo-escuro); line-height: 1.05; margin: 10px 0 4px;
+  }
+  .subtitle {
+    font-family: "Patrick Hand", cursive; font-size: 24px; color: var(--rosa);
+  }
+  .nativity { text-align: center; margin: 18px auto 4px; max-width: 420px; }
+  .nativity svg { width: 100%; height: auto; display: block; }
+  .video {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+    border-radius: 16px; margin: 24px 0 30px;
+  }
+  .video iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+  }
+  h2 {
+    font-family: "Caveat", cursive; font-size: 40px; font-weight: 700;
+    color: var(--roxo-escuro); text-align: center; margin-bottom: 18px;
+  }
+  section { margin-bottom: 40px; }
+  .verse-box {
+    background: var(--creme); border-radius: 14px; padding: 18px 22px;
+    text-align: center; margin: 0 0 34px;
+  }
+  .verse-box p { font-style: italic; }
+  .verse-box .ref { font-weight: 700; color: var(--rosa); font-style: normal; margin-top: 6px; }
+  .texto p { margin-bottom: 16px; }
+  .texto .vnum {
+    font-family: "Patrick Hand", cursive; font-size: 18px; font-weight: 400;
+    color: var(--roxo); display: block; margin-bottom: 2px;
+  }
+  .texto .ref { font-size: 15px; color: var(--cinza); }
+  .reflexao p { margin-bottom: 14px; }
+  .ways { list-style: none; }
+  .ways li { margin: 12px 0; padding-left: 28px; position: relative; }
+  .ways li::before {
+    content: "\2726"; color: var(--dourado); position: absolute; left: 0; top: 0;
+  }
+  .ways li strong { color: var(--roxo-escuro); }
+  .prayer-box {
+    background: var(--creme); border-radius: 16px; padding: 24px;
+    font-style: italic;
+  }
+  .prayer-box p { margin-bottom: 12px; }
+  .prayer-box p:last-child { margin-bottom: 0; }
+  .share { text-align: center; }
+  .share p { font-size: 19px; margin-bottom: 18px; }
+  .btn {
+    display: block; text-decoration: none; text-align: center;
+    font-family: "Patrick Hand", cursive; font-size: 22px; color: #fff;
+    background: var(--roxo-escuro); border-radius: 999px; padding: 14px 28px;
+    margin: 12px 0;
+  }
+  .btn:hover { opacity: .9; }
+  .btn.gold { background: var(--dourado); }
+  .btn.ghost {
+    background: #fff; color: var(--roxo-escuro);
+    border: 2px solid var(--roxo-escuro);
+  }
+  footer { text-align: center; font-size: 16px; color: var(--cinza); margin-top: 36px; }
+  footer a { color: var(--roxo-escuro); text-decoration: none; margin: 0 6px; }
+  footer .stars { display: block; margin-bottom: 10px; }
+  @media (min-width: 640px) {
+    .share .btn { display: inline-block; margin: 6px; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 42px; }
+    h2 { font-size: 34px; }
+    body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="stars">&#10022; &#10022; &#10022;</div>
+    <div class="brand">Uma pausa para a Alma</div>
+    <h1>Advento 1 — Esperança: A Primeira Promessa</h1>
+    <div class="subtitle">A Caminho de Belém &bull; Oração da noite &bull; Primeiro domingo do Advento</div>
+  </header>
+
+<div class="nativity" aria-hidden="true">
+    <svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Presépio com a estrela de Belém">
+      <polygon points="210,8 216,24 232,24 219,34 224,50 210,40 196,50 201,34 188,24 204,24" fill="#B8860B"/>
+      <polygon points="60,150 210,62 360,150" fill="#F3EAFB"/>
+      <polygon points="96,150 210,84 324,150" fill="#C8DCC0"/>
+      <rect x="178" y="118" width="64" height="10" rx="3" fill="#8B5A2B"/>
+      <rect x="186" y="100" width="48" height="20" rx="8" fill="#FFE4C4" stroke="#B8860B" stroke-width="2"/>
+      <circle cx="210" cy="96" r="9" fill="#F7E8A0" stroke="#B8860B" stroke-width="2"/>
+      <circle cx="150" cy="118" r="11" fill="#7B4BA6" opacity="0.55"/>
+      <circle cx="272" cy="118" r="11" fill="#5B8A5A" opacity="0.55"/>
+      <g fill="#B8860B">
+        <polygon points="70,30 73,38 81,38 74,43 77,51 70,46 63,51 66,43 59,38 67,38"/>
+        <polygon points="350,30 353,38 361,38 354,43 357,51 350,46 343,51 346,43 339,38 347,38"/>
+        <polygon points="310,58 312,64 318,64 313,68 315,74 310,70 305,74 307,68 302,64 308,64"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="video">
+    <iframe src="https://www.youtube.com/embed/9wS8c4IUtdA" title="Advento 1 — Esperança: A Primeira Promessa" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+
+  <div class="verse-box">
+    <p>&ldquo;Porque um menino nos nasceu, um filho se nos deu; e o principado está sobre os seus ombros; e o seu nome será Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz.&rdquo;</p>
+    <p class="ref">Isaías 9:6</p>
+  </div>
+
+  <section class="texto">
+    <h2>O texto completo</h2>
+    <p><span class="vnum">Gênesis 3:15</span>E porei inimizade entre ti e a mulher e entre a tua semente e a sua semente; esta te ferirá a cabeça, e tu lhe ferirás o calcanhar.</p>
+    <p><span class="vnum">Isaías 9:6</span>Porque um menino nos nasceu, um filho se nos deu; e o principado está sobre os seus ombros; e o seu nome será Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz.</p>
+  </section>
+
+  <section class="reflexao">
+    <h2>O que essa palavra significa</h2>
+    <p>A primeira promessa da Bíblia foi falada no Éden, logo depois da queda — e Deus não começa com um castigo: começa com uma promessa. Antes de falar da dor, do suor e do espinho, Deus fala da semente da mulher. O pecado entrou, mas a história não termina ali: Deus já preparou o final.</p>
+    <p>A promessa foi dita para a serpente, na frente de todos: a semente da mulher vai ferir a cabeça da serpente. A cruz foi o calcanhar ferido — mas a cabeça esmagada foi a vitória. E essa semente é Jesus: nascido de mulher, o menino de Belém é o cumprimento da palavra dita no Éden.</p>
+    <p>A espera foi longa — Abraão, Ana, Simeão esperaram uma vida inteira — e cada geração recebeu um pedaço da promessa. Esperar, na Bíblia, nunca é ficar parado: esperar é viver olhando para a promessa, mesmo quando nada muda ao redor.</p>
+    <p>Isaías anuncia o menino pelos seus quatro nomes — Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz — e cada nome é uma resposta para um medo nosso. Esperança não é otimismo: otimismo depende das circunstâncias, esperança depende da promessa. E a estrela do Advento não mostra a estrada inteira: mostra só o próximo passo — e a luz basta.</p>
+  </section>
+
+  <section>
+    <h2>Tr&ecirc;s jeitos simples de levar para o seu dia</h2>
+    <ul class="ways">
+      <li><strong>De manhã:</strong> antes de sair de casa, diga em voz alta: a promessa de Deus está de pé, e a minha espera tem um final.</li>
+      <li><strong>No meio do dia:</strong> quando a ansiedade vier, pare um minuto, respire fundo e diga o nome que você mais precisa hoje: Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz.</li>
+      <li><strong>À noite:</strong> antes de dormir, agradeça: Senhor, se Tu cumpriste a promessa do Éden, eu confio que vais cumprir a promessa que me fizeste.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Vamos orar juntos</h2>
+    <div class="prayer-box">
+    <p>Senhor, obrigada pela primeira promessa. No dia em que tudo parecia perdido, no jardim, o Senhor não desistiu de nós. O Senhor falou de uma semente, de um menino, de uma vitória. E o Senhor cumpriu. O menino nasceu em Belém, Senhor, e a luz entrou no mundo. Hoje eu quero viver com a mesma esperança dos que esperaram: Abraão, Ana, Simeão, todos os que olharam para a promessa e não soltaram. Ensina-me a esperar como eles esperaram, Senhor: sem desistir, sem murmurar, sem trocar a promessa por um atalho. E quando a espera demorar, Senhor, lembra-me da estrela: que a luz basta para o próximo passo, e que Belém fica no fim do caminho. Eu não preciso ver a estrada inteira, Senhor: eu só preciso ver a estrela. Eu entrego a minha espera nas Tuas mãos, Senhor. Eu entrego a saúde da minha família, Senhor. Eu entrego os meus filhos e os meus netos, os caminhos deles, as escolhas deles. Eu entrego as contas, o trabalho, as portas que ainda não se abriram. Tudo o que eu espero há tanto tempo, eu coloco nas Tuas mãos agora. Maravilhoso Conselheiro, aconselha-me quando eu não souber o que fazer. Deus Forte, luta por mim quando a minha força acabar. Pai da Eternidade, fica comigo quando eu me sentir sozinha. Príncipe da Paz, acalma o meu coração quando a guerra começar dentro de mim. Que a minha esperança não seja otimismo, Senhor: que ela seja certeza. Certeza de que o Senhor cumpre. Certeza de que a promessa está de pé. Certeza de que a estrela que guiou os magos até Belém ainda brilha sobre a minha casa. Guarda a minha casa, Senhor. Guarda a minha família, guarda os meus filhos, guarda o meu trabalho e guarda o meu coração. Que eu ande nesta semana com esperança, Senhor, como quem caminha a caminho de Belém: um passo de cada vez, olhando para a estrela. Em nome de Jesus, amém.</p>
+    </div>
+  </section>
+
+  <section class="share">
+    <p>Envie esta ora&ccedil;&atilde;o para algu&eacute;m da sua fam&iacute;lia que precisa ouvir isso hoje &#128591;</p>
+    <a class="btn" href="https://youtu.be/9wS8c4IUtdA" target="_blank" rel="noopener">&#9654;&#65038; Assistir no YouTube</a>
+    <a class="btn gold" href="../../advento/">Baixar os materiais do Advento</a>
+    <a class="btn ghost" href="../../">Voltar para a p&aacute;gina inicial</a>
+  </section>
+
+  <footer>
+    <span class="stars">&#10022; &#10022; &#10022;</span>
+    Uma pausa para a Alma &bull; Ora&ccedil;&atilde;o da manh&atilde; e ora&ccedil;&atilde;o da noite com a Palavra de Deus narrada.
+    <br><br>
+    <a href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">YouTube</a> &bull;
+    <a href="https://www.instagram.com/umapausaparaaalma/" target="_blank" rel="noopener">Instagram</a> &bull;
+    <a href="https://www.facebook.com/profile.php?id=61597143982496" target="_blank" rel="noopener">Facebook</a> &bull;
+    <a href="../../advento/">Advento &mdash; A Caminho de Bel&eacute;m</a>
+  </footer>
+
+</div>
+</body>
+</html>
