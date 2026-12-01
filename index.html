@@ -32,47 +32,53 @@
     color: var(--tinta); background: #ffffff;
   }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
-  /* HERO — capa do canal: foto real em tela cheia (Pexels 14920126:
-     mulher em silhueta olhando para o céu ao pôr do sol), véu escuro por trás do texto,
-     texto branco em negrito com brilho */
+  /* HERO — no estilo do BANNER DO CANAL no YouTube: céu claro com cruz de
+     madeira (Pexels 11824478, David González Jara), título PRETO em serifada
+     grande, faixa vermelha. Véu CLARO e quente por cima da foto: o céu é
+     azul-médio e sem o véu o texto preto teria só ~2,9:1; com o véu, ~6,5:1
+     (medido na zona do título). */
   header.hero {
     text-align: center;
     padding: 64px 20px 60px;
-    background-color: var(--veu);
+    background-color: #fdf3d8;
     background-image:
-      linear-gradient(rgba(26,16,37,.58), rgba(26,16,37,.78)),
-      url("https://images.pexels.com/photos/14920126/pexels-photo-14920126.jpeg?auto=compress&cs=tinysrgb&w=1920");
+      linear-gradient(rgba(255,246,220,.45), rgba(255,246,220,.30)),
+      url("https://images.pexels.com/photos/11824478/pexels-photo-11824478.jpeg?auto=compress&cs=tinysrgb&w=1920");
     background-size: cover;
-    background-position: center 28%;
+    background-position: 68% 30%;
     background-repeat: no-repeat;
   }
-  header.hero .stars {
-    color: var(--dourado-claro); font-size: 22px; letter-spacing: 10px;
-    text-shadow: 0 0 14px rgba(247,232,160,.7);
+  header.hero .banner-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 54px; font-weight: 700; letter-spacing: 3px;
+    color: #1a1a1a; line-height: 1.08; margin: 0 0 12px;
+    text-shadow: 0 1px 0 rgba(255,255,255,.55);
   }
-  header.hero .brand {
-    font-family: "DejaVu Sans", Arial, sans-serif; font-size: 20px; font-weight: 700;
-    letter-spacing: 4px; text-transform: uppercase;
-    color: #fff; margin-top: 10px;
-    text-shadow: 0 0 16px rgba(255,215,130,.8), 0 2px 10px rgba(0,0,0,.85);
+  header.hero .banner-sub {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px; letter-spacing: 4px; font-weight: 700;
+    color: #1a1a1a; margin-bottom: 20px;
   }
-  header.hero h1 {
-    font-family: "Caveat", cursive; font-size: 56px; font-weight: 700;
-    color: #fff; line-height: 1.05; margin: 14px 0 8px;
-    text-shadow: 0 0 22px rgba(255,215,130,.55), 0 2px 16px rgba(0,0,0,.9);
+  header.hero .ribbon {
+    display: inline-block;
+    background: #8B1A1A; color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic; font-size: 20px;
+    padding: 10px 22px; border-radius: 4px; margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
   }
   header.hero .subtitle {
-    font-family: "Patrick Hand", cursive; font-size: 24px; color: #fff;
-    text-shadow: 0 2px 12px rgba(0,0,0,.9);
+    font-size: 19px; color: #333; max-width: 560px; margin: 0 auto;
+    text-shadow: 0 1px 0 rgba(255,255,255,.7);
   }
   header.hero .btn {
     background: var(--dourado);
-    box-shadow: 0 4px 18px rgba(0,0,0,.45);
+    box-shadow: 0 4px 14px rgba(0,0,0,.3);
   }
   header.hero .btn.ghost {
-    background: rgba(255,255,255,.08); color: #fff;
-    border: 2px solid #fff;
-    box-shadow: 0 4px 18px rgba(0,0,0,.45);
+    background: transparent; color: #1a1a1a;
+    border: 2px solid #1a1a1a;
+    box-shadow: none;
   }
   .stars { color: var(--dourado); font-size: 22px; letter-spacing: 10px; }
   .intro { text-align: center; font-size: 19px; margin: 14px 0 24px; }
@@ -103,8 +109,8 @@
   .stats .lbl { font-size: 15px; color: var(--cinza); }
   section { margin-bottom: 40px; }
   h2 {
-    font-family: "Caveat", cursive; font-size: 40px; font-weight: 700;
-    color: var(--roxo-escuro); text-align: center; margin-bottom: 6px;
+    font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 700;
+    color: #1a1a1a; text-align: center; margin-bottom: 6px;
   }
   h2::after {
     content: ""; display: block; width: 64px; height: 3px;
@@ -233,9 +239,10 @@
   footer .stars { display: block; margin-bottom: 10px; }
   @media (max-width: 480px) {
     h1 { font-size: 44px; }
-    header.hero h1 { font-size: 44px; }
+    header.hero .banner-title { font-size: 40px; letter-spacing: 2px; }
+    header.hero .ribbon { font-size: 17px; padding: 8px 14px; }
     header.hero { padding: 48px 20px 44px; }
-    h2 { font-size: 34px; }
+    h2 { font-size: 30px; }
     body { font-size: 17px; }
   }
 </style>
@@ -243,9 +250,9 @@
 <body>
 
 <header class="hero">
-  <div class="stars">✦ ✦ ✦</div>
-  <div class="brand">🕊️ Uma pausa para a Alma</div>
-  <h1>Orações que fortalecem a sua fé todos os dias</h1>
+  <h1 class="banner-title">UMA PAUSA<br>PARA A<br>ALMA</h1>
+  <div class="banner-sub">ORAÇÕES • REFLEXÕES • PALAVRA DE DEUS</div>
+  <div class="ribbon">Um canal de orações e esperança para fortalecer a sua fé!</div>
   <div class="subtitle">A oração da manhã e a oração da noite com a Palavra de Deus narrada — e o programa especial de Advento — reunidos num só lugar de paz e fé.</div>
   <div class="hero-btns" style="margin-top: 22px;">
     <a class="btn" href="#oracoes">Explorar Orações</a>
