@@ -134,6 +134,18 @@
     font-size: 18px;
   }
   .recent .date { font-size: 15px; color: var(--cinza); white-space: nowrap; }
+  .video {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+    border-radius: 16px; margin: 0 0 20px;
+  }
+  .video iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+  }
+  .consent {
+    display: flex; gap: 10px; align-items: flex-start; text-align: left;
+    font-weight: 400; font-size: 16px; margin: 18px 0 0; cursor: pointer;
+  }
+  .consent input { width: auto; margin-top: 4px; flex-shrink: 0; }
   form.resumo {
     background: var(--creme); border-radius: 16px; padding: 28px 24px;
     text-align: center;
@@ -268,6 +280,35 @@
         <a class="more" href="https://www.youtube.com/playlist?list=PLYv83Er8C628" target="_blank" rel="noopener">Assistir →</a>
       </div>
     </div>
+
+    <h2 style="margin-top: 34px;">Por tema</h2>
+    <p class="section-sub">Orações para ler no site, com o texto completo e a oração guiada.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Proteção</span>
+        <h3><a href="oracoes/salmo-91/">Salmo 91</a></h3>
+        <p>Salmo 91 — quem habita no esconderijo do Altíssimo descansa à sombra do Onipotente.</p>
+        <a class="more" href="oracoes/salmo-91/">Ler a oração →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Família</span>
+        <h3><a href="oracoes/salmo-133/">Salmo 133</a></h3>
+        <p>Salmo 133 — quão bom e quão suave é que os irmãos vivam em união.</p>
+        <a class="more" href="oracoes/salmo-133/">Ler a oração →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Paz</span>
+        <h3><a href="oracoes/oracao-da-noite-30/">Oração da Noite 30</a></h3>
+        <p>Salmo 16:7 — até de noite, o coração ensina.</p>
+        <a class="more" href="oracoes/oracao-da-noite-30/">Ler a oração →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Esperança</span>
+        <h3><a href="oracoes/advento-1-esperanca/">Advento 1 — Esperança</a></h3>
+        <p>A primeira promessa — do Éden a Belém, Deus cumpre o que promete.</p>
+        <a class="more" href="oracoes/advento-1-esperanca/">Ler a oração →</a>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -277,21 +318,21 @@
     <div class="cards">
       <div class="card">
         <span class="tag">Salmo 91</span>
-        <h3><a href="https://youtu.be/qzKqUDzf_7Q" target="_blank" rel="noopener">Salmo 91 — Oração da Manhã</a></h3>
+        <h3><a href="oracoes/salmo-91/">Salmo 91 — Oração da Manhã</a></h3>
         <p>“Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará...”</p>
-        <a class="more" href="https://youtu.be/qzKqUDzf_7Q" target="_blank" rel="noopener">Assistir →</a>
+        <a class="more" href="oracoes/salmo-91/">Ler a oração →</a>
       </div>
       <div class="card">
         <span class="tag">Salmo 133</span>
-        <h3><a href="https://youtu.be/_rl_kP9OByE" target="_blank" rel="noopener">Salmo 133 — Oração da Manhã</a></h3>
-        <p>“Eis quão bom e quão suave é que os irmãos vivam em união...” <span class="highlight">Abençoarei abundantemente</span> — a bênção de Deus sobre a casa.</p>
-        <a class="more" href="https://youtu.be/_rl_kP9OByE" target="_blank" rel="noopener">Assistir →</a>
+        <h3><a href="oracoes/salmo-133/">Salmo 133 — Oração da Manhã</a></h3>
+        <p>“Eis quão bom e quão suave é que os irmãos vivam em união...” <span class="highlight">Ali o Senhor ordena a bênção e a vida para sempre</span>.</p>
+        <a class="more" href="oracoes/salmo-133/">Ler a oração →</a>
       </div>
       <div class="card">
         <span class="tag">Advento 1</span>
-        <h3><a href="https://youtu.be/9wS8c4IUtdA" target="_blank" rel="noopener">Advento 1 — Esperança</a></h3>
+        <h3><a href="oracoes/advento-1-esperanca/">Advento 1 — Esperança</a></h3>
         <p>A primeira promessa: “Porque vos nasceu hoje, na cidade de Davi, o Salvador, que é Cristo, o Senhor.”</p>
-        <a class="more" href="https://youtu.be/9wS8c4IUtdA" target="_blank" rel="noopener">Assistir →</a>
+        <a class="more" href="oracoes/advento-1-esperanca/">Ler a oração →</a>
       </div>
       <div class="card">
         <span class="tag">Salmo 23</span>
@@ -306,12 +347,15 @@
     <div class="kicker">Canal no YouTube</div>
     <h2>Vídeos do Canal</h2>
     <p class="section-sub">Acompanhe as orações em vídeo, com narração e imagens que tocam o coração. Inscreva-se e ative o sininho para não perder nenhuma oração. 🔔</p>
-    <ul class="recent">
-      <li><a href="https://youtu.be/_rl_kP9OByE" target="_blank" rel="noopener">Salmo 133 — Oração da Manhã</a><span class="date">30/11</span></li>
-      <li><a href="https://youtu.be/uVJoOHjUAAw" target="_blank" rel="noopener">Oração da Noite 30</a><span class="date">30/11</span></li>
-      <li><a href="https://youtu.be/9wS8c4IUtdA" target="_blank" rel="noopener">Advento 1 — Esperança | Oração da Noite</a><span class="date">29/11</span></li>
-      <li><a href="https://youtu.be/EHDCQM4VS4s" target="_blank" rel="noopener">Salmo 132 — Oração da Manhã</a><span class="date">01/12</span></li>
-    </ul>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/_rl_kP9OByE" title="Salmo 133 — Oração da Manhã" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/uVJoOHjUAAw" title="Oração da Noite 30" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/9wS8c4IUtdA" title="Advento 1 — Esperança" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
     <div style="text-align:center; margin-top: 22px;">
       <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Ver Todos os Vídeos no YouTube</a>
     </div>
@@ -340,11 +384,11 @@
     <h2>Orações Recentes</h2>
     <p class="section-sub">Novas orações publicadas para fortalecer a sua fé dia após dia.</p>
     <ul class="recent">
-      <li><a href="https://youtu.be/EHDCQM4VS4s" target="_blank" rel="noopener">Salmo 132 — Oração da Manhã | Abençoarei Abundantemente</a><span class="date">01/12</span></li>
+      <li><a href="oracoes/salmo-132/">Salmo 132 — Oração da Manhã | Abençoarei Abundantemente</a><span class="date">01/12</span></li>
       <li><a href="https://youtube.com/shorts/InIQPmFWspY" target="_blank" rel="noopener">Natal Dia 1 — A primeira promessa</a><span class="date">01/12</span></li>
-      <li><a href="https://youtu.be/_rl_kP9OByE" target="_blank" rel="noopener">Salmo 133 — Oração da Manhã</a><span class="date">30/11</span></li>
-      <li><a href="https://youtu.be/uVJoOHjUAAw" target="_blank" rel="noopener">Oração da Noite 30</a><span class="date">30/11</span></li>
-      <li><a href="https://youtu.be/9wS8c4IUtdA" target="_blank" rel="noopener">Advento 1 — Esperança | Oração da Noite</a><span class="date">29/11</span></li>
+      <li><a href="oracoes/salmo-133/">Salmo 133 — Oração da Manhã</a><span class="date">30/11</span></li>
+      <li><a href="oracoes/oracao-da-noite-30/">Oração da Noite 30</a><span class="date">30/11</span></li>
+      <li><a href="oracoes/advento-1-esperanca/">Advento 1 — Esperança | Oração da Noite</a><span class="date">29/11</span></li>
     </ul>
   </section>
 
@@ -355,15 +399,17 @@
       <p class="form-sub">Cadastre-se gratuitamente para receber, uma vez por semana, as orações publicadas na semana anterior.</p>
       <ul>
         <li>Resumo semanal das novas orações</li>
-        <li>Links para assistir cada oração</li>
-        <li>Cancele quando quiser</li>
+        <li>Links para ler cada publicação</li>
+        <li>Descadastro disponível em cada e-mail</li>
       </ul>
       <label for="resumo-nome">Seu nome *</label>
       <input type="text" id="resumo-nome" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva">
       <div class="error" id="erro-resumo-nome">Escreva o seu nome, por favor.</div>
       <label for="resumo-email">Seu e-mail *</label>
-      <input type="email" id="resumo-email" name="email" autocomplete="email" placeholder="Ex.: maria@email.com">
+      <input type="email" id="resumo-email" name="email" autocomplete="email" placeholder="Seu melhor e-mail...">
       <div class="error" id="erro-resumo-email">Confira o seu e-mail, por favor.</div>
+      <label class="consent" for="resumo-consent"><input type="checkbox" id="resumo-consent" name="consent"> Concordo em receber o boletim semanal e posso me descadastrar a qualquer momento.</label>
+      <div class="error" id="erro-resumo-consent">Para receber o resumo, marque o consentimento, por favor.</div>
       <button type="submit" id="btn-resumo">Quero receber o resumo semanal 🙏</button>
       <p class="privacy">Seu e-mail será usado só para enviar o resumo semanal. Não compartilhamos com ninguém.</p>
       <div class="form-error" id="resumo-error"></div>
@@ -372,6 +418,15 @@
       <div class="stars">✦ ✦ ✦</div>
       <h2>Inscrição confirmada! 🙏</h2>
       <p>Você vai receber o resumo das orações toda semana no seu e-mail. Que Deus abençoe você e a sua família. 💛</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Fique por dentro</div>
+    <h2>Receba nossas notificações</h2>
+    <p style="text-align:center;">Inscreva-se no canal e ative o sininho para ser avisado sempre que uma oração nova for publicada — de manhã e à noite, todos os dias.</p>
+    <div style="text-align:center; margin-top: 18px;">
+      <a class="btn" href="https://www.youtube.com/@UmapausaparaaAlmabr?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se no YouTube</a>
     </div>
   </section>
 
@@ -418,6 +473,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const resumoForm = document.getElementById("resumo-form");
 const resumoNome = document.getElementById("resumo-nome");
 const resumoEmail = document.getElementById("resumo-email");
+const resumoConsent = document.getElementById("resumo-consent");
 const resumoBtn = document.getElementById("btn-resumo");
 const resumoError = document.getElementById("resumo-error");
 
@@ -426,6 +482,7 @@ function mostrarErroResumo(id, mostrar) {
 }
 resumoNome.addEventListener("input", function () { mostrarErroResumo("erro-resumo-nome", false); });
 resumoEmail.addEventListener("input", function () { mostrarErroResumo("erro-resumo-email", false); });
+resumoConsent.addEventListener("change", function () { mostrarErroResumo("erro-resumo-consent", false); });
 
 function emailValido(valor) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((valor || "").trim());
@@ -436,9 +493,11 @@ resumoForm.addEventListener("submit", async function (ev) {
   resumoError.style.display = "none";
   var nomeOk = (resumoNome.value || "").trim().length >= 2;
   var emailOk = emailValido(resumoEmail.value);
+  var consentOk = resumoConsent.checked;
   mostrarErroResumo("erro-resumo-nome", !nomeOk);
   mostrarErroResumo("erro-resumo-email", !emailOk);
-  if (!nomeOk || !emailOk) return;
+  mostrarErroResumo("erro-resumo-consent", !consentOk);
+  if (!nomeOk || !emailOk || !consentOk) return;
   resumoBtn.disabled = true;
   resumoBtn.textContent = "Inscrevendo...";
   try {
