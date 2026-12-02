@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- deploy-sync 2026-12-02: sem mudança de conteúdo, só para acionar o deploy da Hostinger -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
 <title>Uma Pausa para a Alma — Orações que fortalecem a sua fé todos os dias</title>
 <meta name="description" content="Oração da manhã e oração da noite com a Palavra de Deus narrada. Salmos, devocionais e o programa de Advento A Caminho de Belém — reunidos num só lugar de paz e fé.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19,15 +19,42 @@
     --cinza: #666666;
     --cinza-claro: #f7f7f7;
     --linha: #e5e5e5;
-    --dourado: #B8860B;
+    /* Dourado escurecido (era #B8860B): texto branco sobre ele tinha só 3,2:1;
+       com #8a6508 passa a ~5,3:1 (WCAG AA). Mesmo tom do --dourado-texto. */
+    --dourado: #8a6508;
     --dourado-texto: #8a6508;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --vermelho: #8B1A1A;
     --erro: #B3261E;
   }
+  /* Tamanho-base um pouco maior (público 55+): a raiz começa em 17 px e
+     todos os tamanhos de fonte do site estão em rem, então o controle
+     "Tamanho da letra" escala o site inteiro. */
+  html {
+    font-size: 17px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Barra de tamanho da letra — fixa no topo, sempre visível. */
+  .letra-barra {
+    position: sticky; top: 0; z-index: 100;
+    background: #1a1a1a; color: #ffffff;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: max(10px, env(safe-area-inset-top)) 16px 10px; flex-wrap: wrap;
+  }
+  .letra-rotulo { font-size: 1rem; font-weight: 700; letter-spacing: .5px; }
+  .letra-barra button {
+    min-width: 48px; min-height: 48px;
+    font-family: inherit; font-size: 1.375rem; font-weight: 800; line-height: 1;
+    color: #1a1a1a; background: #ffffff; border: 2px solid #ffffff; border-radius: 10px;
+    padding: 6px 14px; cursor: pointer;
+  }
+  .letra-barra button:disabled { opacity: .45; cursor: default; }
+  .letra-nivel { font-size: 1rem; font-weight: 700; color: #E8B93C; min-width: 4.5rem; text-align: center; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 16px; line-height: 1.6;
+    font-size: 1rem; line-height: 1.6;
     color: var(--tinta); background: #ffffff;
     overflow-x: hidden;
   }
@@ -50,40 +77,44 @@
   }
   header.hero .banner-title {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 54px; font-weight: 700; letter-spacing: 3px;
+    font-size: 3.375rem; font-weight: 700; letter-spacing: 3px;
     color: #1a1a1a; line-height: 1.08; margin: 0 0 12px;
     text-shadow: 0 1px 0 rgba(255,255,255,.55);
   }
   header.hero .banner-sub {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 15px; letter-spacing: 4px; font-weight: 700;
+    font-size: 0.938rem; letter-spacing: 4px; font-weight: 700;
     color: #1a1a1a; margin-bottom: 20px;
   }
   header.hero .ribbon {
     display: inline-block;
     background: var(--vermelho); color: #fff;
     font-family: Georgia, "Times New Roman", serif;
-    font-style: italic; font-size: 20px;
+    font-style: italic; font-size: 1.25rem;
     padding: 10px 22px; border-radius: 4px; margin-bottom: 20px;
   }
   header.hero .subtitle {
-    font-size: 18px; color: #333; max-width: 560px; margin: 0 auto;
+    font-size: 1.125rem; color: #333; max-width: 560px; margin: 0 auto;
     text-shadow: 0 1px 0 rgba(255,255,255,.7);
   }
   .hero-btns { text-align: center; margin-top: 24px; }
   .btn {
     display: inline-block; text-decoration: none; text-align: center;
-    font-family: inherit; font-size: 16px; font-weight: 700; letter-spacing: .2px;
+    font-family: inherit; font-size: 1rem; font-weight: 700; letter-spacing: .2px;
     color: #fff; background: var(--dourado); border: none; border-radius: 999px;
     padding: 13px 26px; margin: 6px; cursor: pointer;
+    transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+    touch-action: manipulation;
   }
-  .btn:hover { opacity: .9; }
+  .btn:active { transform: scale(0.97); }
+  button, a { touch-action: manipulation; }
+  button { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .btn.dark { background: var(--preto); }
   .btn.ghost {
     background: transparent; color: var(--preto);
     border: 1.5px solid var(--preto);
   }
-  .stars { color: var(--dourado); font-size: 14px; letter-spacing: 8px; }
+  .stars { color: var(--dourado); font-size: 0.875rem; letter-spacing: 8px; }
   .stats {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
     border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha);
@@ -91,44 +122,47 @@
   }
   @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr; } }
   .stats .num {
-    font-size: 36px; font-weight: 800;
+    font-size: 2.25rem; font-weight: 800;
     color: var(--preto); line-height: 1;
   }
   .stats .lbl {
-    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
     text-transform: uppercase; color: var(--cinza); margin-top: 6px;
   }
   section { margin-bottom: 72px; }
   section > h2 {
     display: flex; align-items: center; gap: 16px;
-    font-size: 15px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
+    font-size: 0.938rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
     color: var(--preto); text-align: left; margin-bottom: 10px;
   }
   section > h2::after { content: ""; flex: 1; height: 1px; background: var(--linha); }
   .kicker {
-    font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
     color: var(--cinza); text-align: left; margin-bottom: 8px;
   }
-  .section-sub { color: var(--cinza); font-size: 15px; margin-bottom: 28px; text-align: left; }
+  .section-sub { color: var(--cinza); font-size: 0.938rem; margin-bottom: 28px; text-align: left; }
   .cards { display: grid; grid-template-columns: 1fr; gap: 32px 28px; }
   @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 900px) { .cards { grid-template-columns: 1fr 1fr 1fr; } }
   .card { background: #fff; }
+  /* Ícone grande no topo do card de categoria (um por tema). */
+  .icone { font-size: 3.25rem; line-height: 1; display: block; margin-bottom: 12px; }
+  .icone.icone-centro { text-align: center; }
   .card .tag {
-    display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
     text-transform: uppercase; color: var(--cinza); margin-bottom: 6px;
   }
   .card h3 {
-    font-size: 20px; font-weight: 700;
+    font-size: 1.25rem; font-weight: 700;
     color: var(--preto); line-height: 1.25; margin-bottom: 8px;
   }
   .card h3 a { color: var(--preto); text-decoration: none; }
-  .card h3 a:hover { color: var(--dourado-texto); }
-  .card p { font-size: 15px; color: #555555; }
-  .card .meta { font-size: 13px; color: var(--cinza); margin-top: 10px; }
+  .card p { font-size: 0.938rem; color: #555555; }
+  .card .meta { font-size: 0.812rem; color: var(--cinza); margin-top: 10px; }
   .card .highlight { background: #fdf3d8; padding: 0 3px; border-radius: 3px; }
   .card .more {
-    display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0;
+    margin-top: 10px; font-size: 0.938rem; font-weight: 700;
     color: var(--dourado-texto); text-decoration: none;
   }
   .advento {
@@ -136,21 +170,21 @@
   }
   .advento .stars { display: block; margin-bottom: 12px; }
   .advento h2 {
-    font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700;
+    font-family: Georgia, "Times New Roman", serif; font-size: 1.875rem; font-weight: 700;
     color: var(--preto); margin-bottom: 10px;
   }
-  .advento p { font-size: 16px; margin-bottom: 8px; }
+  .advento p { font-size: 1rem; margin-bottom: 8px; }
   .advento ul {
-    list-style: none; margin: 16px 0 18px; font-size: 16px;
+    list-style: none; margin: 16px 0 18px; font-size: 1rem;
   }
   .advento ul li { margin: 6px 0; }
   .advento ul li::before { content: "✦ "; color: var(--dourado); }
-  .advento .meta { font-size: 14px; color: var(--cinza); margin-bottom: 18px; }
+  .advento .meta { font-size: 0.875rem; color: var(--cinza); margin-bottom: 18px; }
   .advento-opcoes { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0 24px; }
   @media (min-width: 640px) { .advento-opcoes { grid-template-columns: 1fr 1fr; } }
   .advento-opcao { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 22px; }
-  .advento-opcao h3 { font-size: 18px; font-weight: 700; color: var(--preto); line-height: 1.25; margin-bottom: 6px; }
-  .advento-opcao p { font-size: 15px; color: #555555; margin-bottom: 14px; }
+  .advento-opcao h3 { font-size: 1.125rem; font-weight: 700; color: var(--preto); line-height: 1.25; margin-bottom: 6px; }
+  .advento-opcao p { font-size: 0.938rem; color: #555555; margin-bottom: 14px; }
   .advento-opcao .btn { margin: 0; }
   .recent { list-style: none; }
   .recent li {
@@ -160,11 +194,10 @@
   .recent li:last-child { border-bottom: none; }
   .recent a {
     color: var(--preto); font-weight: 700; text-decoration: none;
-    font-size: 17px;
+    font-size: 1.062rem; display: inline-block; padding: 10px 0;
   }
-  .recent a:hover { color: var(--dourado-texto); }
   .recent .date {
-    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
     text-transform: uppercase; color: var(--cinza); white-space: nowrap;
   }
   .videos-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
@@ -187,55 +220,57 @@
     border: none; padding: 0; text-align: left;
   }
   form.resumo h2 {
-    font-size: 24px; font-weight: 800; color: var(--preto);
+    font-size: 1.5rem; font-weight: 800; color: var(--preto);
     text-align: center; margin-bottom: 8px; line-height: 1.25;
   }
-  form.resumo .form-sub { color: var(--cinza); margin-bottom: 20px; text-align: center; font-size: 15px; }
+  form.resumo .form-sub { color: var(--cinza); margin-bottom: 20px; text-align: center; font-size: 0.938rem; }
   form.resumo ul {
     list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
-    gap: 8px 28px; margin: 0 0 28px; font-size: 14px; color: var(--tinta);
+    gap: 8px 28px; margin: 0 0 28px; font-size: 0.875rem; color: var(--tinta);
   }
   form.resumo ul li { margin: 0; }
   form.resumo ul li::before { content: "✓ "; color: var(--dourado); font-weight: 700; }
   .form-row { display: grid; grid-template-columns: 1fr; gap: 0 20px; }
   @media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
   form.resumo label {
-    display: block; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
     text-transform: uppercase; margin: 16px 0 6px; color: var(--cinza);
   }
   form.resumo input {
-    width: 100%; font-family: inherit; font-size: 16px; color: var(--tinta);
+    width: 100%; font-family: inherit; font-size: 1rem; color: var(--tinta);
     border: 1px solid #ddd; border-radius: 8px; padding: 13px 14px; background: #fff;
   }
   form.resumo textarea {
-    width: 100%; font-family: inherit; font-size: 16px; color: var(--tinta);
+    width: 100%; font-family: inherit; font-size: 1rem; color: var(--tinta);
     border: 1px solid #ddd; border-radius: 8px; padding: 13px 14px; background: #fff;
     resize: vertical; min-height: 78px;
   }
-  form.resumo input:focus, form.resumo textarea:focus { outline: none; border-color: var(--dourado); }
-  form.resumo .error { color: var(--erro); font-size: 14px; margin-top: 4px; display: none; }
+  form.resumo input:focus, form.resumo textarea:focus { border-color: var(--dourado); }
+  form.resumo .error { color: var(--erro); font-size: 0.875rem; margin-top: 4px; display: none; }
   form.resumo label.consent {
     display: flex; gap: 10px; align-items: flex-start; text-transform: none;
-    letter-spacing: 0; font-weight: 400; font-size: 14px; color: #555555;
+    letter-spacing: 0; font-weight: 400; font-size: 0.875rem; color: #555555;
     margin: 18px 0 0; cursor: pointer;
   }
   form.resumo .consent input { width: auto; margin-top: 3px; flex-shrink: 0; }
   form.resumo button[type="submit"] {
     width: 100%; margin-top: 24px; font-family: inherit;
-    font-size: 17px; font-weight: 700; color: #fff; background: var(--dourado);
+    font-size: 1.062rem; font-weight: 700; color: #fff; background: var(--dourado);
     border: none; border-radius: 999px; padding: 15px 20px; cursor: pointer;
+    transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+    touch-action: manipulation;
   }
-  form.resumo button[type="submit"]:hover { opacity: .9; }
+  form.resumo button[type="submit"]:active { transform: scale(0.97); }
   form.resumo button[type="submit"]:disabled { opacity: .6; cursor: wait; }
-  form.resumo .privacy { text-align: center; font-size: 13px; color: var(--cinza); margin-top: 14px; }
+  form.resumo .privacy { text-align: center; font-size: 0.812rem; color: var(--cinza); margin-top: 14px; }
   form.resumo .form-error {
     display: none; background: #FDECEA; color: var(--erro); border-radius: 8px;
-    padding: 12px 14px; margin-top: 16px; font-size: 15px; text-align: center;
+    padding: 12px 14px; margin-top: 16px; font-size: 0.938rem; text-align: center;
   }
   #resumo-ok { display: none; max-width: 720px; margin: 0 auto; text-align: center; }
-  #resumo-ok h2 { font-size: 24px; font-weight: 800; color: var(--preto); margin-bottom: 8px; }
+  #resumo-ok h2 { font-size: 1.5rem; font-weight: 800; color: var(--preto); margin-bottom: 8px; }
   #resumo-ok p { color: var(--cinza); }
-  .about p { font-size: 16px; margin-bottom: 14px; }
+  .about p { font-size: 1rem; margin-bottom: 14px; }
   .about p strong { color: var(--preto); }
   .verse-box {
     border-left: 3px solid var(--dourado); background: none; border-radius: 0;
@@ -243,10 +278,10 @@
   }
   .verse-box p {
     font-family: Georgia, "Times New Roman", serif; font-style: italic;
-    font-size: 20px; color: var(--preto);
+    font-size: 1.25rem; color: var(--preto);
   }
   .verse-box .ref {
-    font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    font-family: inherit; font-size: 0.812rem; font-weight: 700; letter-spacing: 1.5px;
     text-transform: uppercase; color: var(--cinza); font-style: normal; margin-top: 8px;
   }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -254,29 +289,98 @@
   footer {
     background: #111111; color: #999999;
     margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
-    padding: 56px 24px 44px; text-align: center; font-size: 15px;
+    padding: 56px 24px max(44px, env(safe-area-inset-bottom)); text-align: center; font-size: 0.938rem;
   }
   footer .footer-title {
-    font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700;
+    font-family: Georgia, "Times New Roman", serif; font-size: 1.75rem; font-weight: 700;
     letter-spacing: 2px; color: #ffffff; margin-bottom: 10px;
   }
   footer .footer-tag { color: #aaaaaa; margin-bottom: 24px; }
-  footer a { color: #cccccc; text-decoration: none; margin: 0 10px; }
-  footer a:hover { color: #ffffff; }
+  footer a { color: #cccccc; text-decoration: none; display: inline-block; padding: 10px 8px; margin: 0 2px; }
   footer .stars { display: block; margin-bottom: 16px; }
+  /* Interações (Emil Kowalski): hover só para mouse; toque responde no
+     :active; entrada suave só na carga da página; quem pede menos
+     movimento recebe zero animação. */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--dourado-texto); outline-offset: 2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { opacity: .9; }
+    .card h3 a:hover { color: var(--dourado-texto); }
+    .recent a:hover { color: var(--dourado-texto); }
+    footer a:hover { color: #ffffff; }
+    form.resumo button[type="submit"]:hover { opacity: .9; }
+  }
+  @keyframes entrada-suave {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    header.hero > * { animation: entrada-suave .6s var(--ease-out) both; }
+    header.hero > *:nth-child(2) { animation-delay: .06s; }
+    header.hero > *:nth-child(3) { animation-delay: .12s; }
+    header.hero > *:nth-child(4) { animation-delay: .18s; }
+    header.hero > *:nth-child(5) { animation-delay: .24s; }
+    .cards .card { animation: entrada-suave .55s var(--ease-out) both; }
+    .cards .card:nth-child(2) { animation-delay: .07s; }
+    .cards .card:nth-child(3) { animation-delay: .14s; }
+    .cards .card:nth-child(4) { animation-delay: .21s; }
+    .cards .card:nth-child(5) { animation-delay: .28s; }
+    .cards .card:nth-child(6) { animation-delay: .35s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
   @media (max-width: 480px) {
-    header.hero .banner-title { font-size: 40px; letter-spacing: 2px; }
-    header.hero .ribbon { font-size: 17px; padding: 8px 14px; }
+    header.hero .banner-title { font-size: 2.5rem; letter-spacing: 2px; }
+    header.hero .ribbon { font-size: 1.062rem; padding: 8px 14px; }
     header.hero { padding: 48px 20px 44px; }
-    section > h2 { font-size: 14px; letter-spacing: 2px; }
+    section > h2 { font-size: 0.875rem; letter-spacing: 2px; }
     .advento { padding: 28px 20px; }
-    .advento h2 { font-size: 26px; }
+    .advento h2 { font-size: 1.625rem; }
     section.newsletter { padding: 48px 20px; }
-    footer .footer-title { font-size: 22px; }
+    footer .footer-title { font-size: 1.375rem; }
   }
 </style>
 </head>
 <body>
+
+<div class="letra-barra" role="group" aria-label="Tamanho da letra">
+  <span class="letra-rotulo">Tamanho da letra:</span>
+  <button id="letra-menos" type="button" aria-label="Diminuir o tamanho da letra">A−</button>
+  <span id="letra-nivel" class="letra-nivel" aria-live="polite">Normal</span>
+  <button id="letra-mais" type="button" aria-label="Aumentar o tamanho da letra">A+</button>
+</div>
+<script>
+/* Controle de tamanho da letra — 3 níveis (Normal 17 / Grande 19 / Maior 21),
+   salvo no navegador. Roda antes do resto da página para a letra não piscar. */
+(function () {
+  var NIVEIS = [
+    { px: 17, rotulo: "Normal" },
+    { px: 19, rotulo: "Grande" },
+    { px: 21, rotulo: "Maior" }
+  ];
+  var CHAVE = "upa-tamanho-letra";
+  var idx = 0;
+  try {
+    var salvo = parseInt(localStorage.getItem(CHAVE), 10);
+    if (!isNaN(salvo) && salvo >= 0 && salvo < NIVEIS.length) idx = salvo;
+  } catch (e) {}
+  function aplicar() {
+    document.documentElement.style.fontSize = NIVEIS[idx].px + "px";
+    var rotulo = document.getElementById("letra-nivel");
+    if (rotulo) rotulo.textContent = NIVEIS[idx].rotulo;
+    var menos = document.getElementById("letra-menos");
+    var mais = document.getElementById("letra-mais");
+    if (menos) menos.disabled = idx === 0;
+    if (mais) mais.disabled = idx === NIVEIS.length - 1;
+    try { localStorage.setItem(CHAVE, String(idx)); } catch (e) {}
+  }
+  document.getElementById("letra-menos").addEventListener("click", function () { if (idx > 0) { idx--; aplicar(); } });
+  document.getElementById("letra-mais").addEventListener("click", function () { if (idx < NIVEIS.length - 1) { idx++; aplicar(); } });
+  aplicar();
+})();
+</script>
 
 <header class="hero">
   <h1 class="banner-title">UMA PAUSA<br>PARA A<br>ALMA</h1>
@@ -284,8 +388,8 @@
   <div class="ribbon">Um canal de orações e esperança para fortalecer a sua fé!</div>
   <div class="subtitle">A oração da manhã e a oração da noite com a Palavra de Deus narrada — e o programa especial de Advento — reunidos num só lugar de paz e fé.</div>
   <div class="hero-btns">
-    <a class="btn" href="#oracoes">Explorar Orações</a>
-    <a class="btn ghost" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Ver Vídeos do Canal</a>
+    <a class="btn" href="#oracoes">🙏 Explorar Orações</a>
+    <a class="btn ghost" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">▶️ Ver Vídeos do Canal</a>
   </div>
 </header>
 
@@ -294,7 +398,7 @@
   <div class="stats">
     <div><div class="num">2</div><div class="lbl">orações por dia</div></div>
     <div><div class="num">25</div><div class="lbl">dias de Advento</div></div>
-    <div><div class="num">277</div><div class="lbl">inscritos no YouTube</div></div>
+    <div><div class="num">282</div><div class="lbl">inscritos no YouTube</div></div>
     <div><div class="num">100%</div><div class="lbl">gratuito</div></div>
   </div>
 
@@ -314,7 +418,7 @@
       </div>
     </div>
     <div style="text-align:center; margin-top: 22px;">
-      <a class="btn dark" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Ver Todos os Vídeos no YouTube</a>
+      <a class="btn dark" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">▶️ Ver Todos os Vídeos no YouTube</a>
     </div>
   </section>
 
@@ -343,17 +447,19 @@
       <p class="meta">Episódio mais recente: Advento 1 — Esperança (29/11)</p>
       <div class="advento-opcoes">
         <div class="advento-opcao">
+          <span class="icone" aria-hidden="true">📖</span>
           <h3>Para fazer com a família</h3>
           <p><strong>Devocional “A Caminho de Belém”</strong> — 25 devocionais, um por dia, de 1º a 25 de dezembro.</p>
           <a class="btn" href="advento/">Baixar o devocional 🙏</a>
         </div>
         <div class="advento-opcao">
+          <span class="icone" aria-hidden="true">🖨️</span>
           <h3>Para fazer com os filhos/netos</h3>
           <p><strong>Imprimível “Advento em Família”</strong> — 25 cartões de missão para recortar + Cartinha para Jesus.</p>
           <a class="btn" href="advento/">Baixar o imprimível 🙏</a>
         </div>
       </div>
-      <a class="btn dark" href="https://www.youtube.com/playlist?list=PLaFdHe5om0KE" target="_blank" rel="noopener">Assistir ao Programa</a>
+      <a class="btn dark" href="https://www.youtube.com/playlist?list=PLaFdHe5om0KE" target="_blank" rel="noopener">▶️ Assistir ao Programa</a>
     </div>
   </section>
 
@@ -363,36 +469,42 @@
     <p class="section-sub">Encontre a oração certa para cada momento da sua caminhada de fé.</p>
     <div class="cards">
       <div class="card">
+        <span class="icone" aria-hidden="true">🌅</span>
         <span class="tag">De manhã</span>
         <h3><a href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Oração da Manhã</a></h3>
         <p>Comece o dia com um Salmo narrado, uma reflexão e uma oração — <span class="highlight">a Palavra de Deus para abençoar o seu dia</span>.</p>
         <a class="more" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Assistir →</a>
       </div>
       <div class="card">
+        <span class="icone" aria-hidden="true">🌙</span>
         <span class="tag">À noite</span>
         <h3><a href="https://www.youtube.com/playlist?list=PLeM8HRMJxsy0" target="_blank" rel="noopener">Oração da Noite</a></h3>
         <p>Termine o dia em paz: uma passagem da Bíblia, um momento de silêncio e uma oração guiada para <span class="highlight">descansar em Deus</span>.</p>
         <a class="more" href="https://www.youtube.com/playlist?list=PLeM8HRMJxsy0" target="_blank" rel="noopener">Assistir →</a>
       </div>
       <div class="card">
+        <span class="icone" aria-hidden="true">📖</span>
         <span class="tag">Salmos</span>
         <h3><a href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Salmos Narrados</a></h3>
         <p>Os Salmos lidos em voz alta, um por dia, do Salmo 1 ao Salmo 150 — <span class="highlight">para orar com a Palavra</span>.</p>
         <a class="more" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Assistir →</a>
       </div>
       <div class="card">
+        <span class="icone" aria-hidden="true">⭐</span>
         <span class="tag">Natal</span>
         <h3><a href="https://www.youtube.com/playlist?list=PLaFdHe5om0KE" target="_blank" rel="noopener">Advento e Natal</a></h3>
         <p>A caminho de Belém: 25 devocionais diários e os 5 longos de Advento, do Gênesis ao nascimento de Jesus.</p>
         <a class="more" href="https://www.youtube.com/playlist?list=PLaFdHe5om0KE" target="_blank" rel="noopener">Assistir →</a>
       </div>
       <div class="card">
+        <span class="icone" aria-hidden="true">📜</span>
         <span class="tag">Histórias</span>
         <h3><a href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Histórias da Bíblia</a></h3>
         <p>Histórias que Arrepiam: as histórias da Bíblia contadas em vídeos curtos, com uma aplicação para a sua vida.</p>
         <a class="more" href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">Assistir →</a>
       </div>
       <div class="card">
+        <span class="icone" aria-hidden="true">🕯️</span>
         <span class="tag">Para refletir</span>
         <h3><a href="https://www.youtube.com/playlist?list=PLYv83Er8C628" target="_blank" rel="noopener">Leia e Reflita</a></h3>
         <p>Um versículo por vez, para ler com calma e guardar no coração — <span class="highlight">a Palavra em uma imagem</span>.</p>
@@ -404,24 +516,28 @@
     <p class="section-sub">Orações para ler no site, com o texto completo e a oração guiada.</p>
     <div class="cards">
       <div class="card">
+        <span class="icone" aria-hidden="true">🛡️</span>
         <span class="tag">Proteção</span>
         <h3><a href="oracoes/salmo-91/">Salmo 91</a></h3>
         <p>Salmo 91 — quem habita no esconderijo do Altíssimo descansa à sombra do Onipotente.</p>
         <a class="more" href="oracoes/salmo-91/">Ler a oração →</a>
       </div>
       <div class="card">
+        <span class="icone" aria-hidden="true">❤️</span>
         <span class="tag">Família</span>
         <h3><a href="oracoes/salmo-133/">Salmo 133</a></h3>
         <p>Salmo 133 — quão bom e quão suave é que os irmãos vivam em união.</p>
         <a class="more" href="oracoes/salmo-133/">Ler a oração →</a>
       </div>
       <div class="card">
+        <span class="icone" aria-hidden="true">🕊️</span>
         <span class="tag">Paz</span>
         <h3><a href="oracoes/oracao-da-noite-30/">Oração da Noite 30</a></h3>
         <p>Salmo 16:7 — até de noite, o coração ensina.</p>
         <a class="more" href="oracoes/oracao-da-noite-30/">Ler a oração →</a>
       </div>
       <div class="card">
+        <span class="icone" aria-hidden="true">✨</span>
         <span class="tag">Esperança</span>
         <h3><a href="oracoes/advento-1-esperanca/">Advento 1 — Esperança</a></h3>
         <p>A primeira promessa — do Éden a Belém, Deus cumpre o que promete.</p>
@@ -477,6 +593,7 @@
 
   <section class="newsletter">
     <form class="resumo" id="resumo-form" novalidate>
+      <span class="icone icone-centro" aria-hidden="true">✉️</span>
       <h2>Receba o resumo semanal de orações</h2>
       <p class="form-sub">Cadastre-se gratuitamente para receber, uma vez por semana, as orações publicadas na semana anterior.</p>
       <ul>
@@ -487,18 +604,18 @@
       <div class="form-row">
         <div>
           <label for="resumo-nome">Seu nome *</label>
-          <input type="text" id="resumo-nome" name="nome" autocomplete="name" placeholder="Ex.: Maria da Silva">
+          <input type="text" id="resumo-nome" name="nome" autocomplete="name" enterkeyhint="next" autocapitalize="words" placeholder="Ex.: Maria da Silva">
           <div class="error" id="erro-resumo-nome">Escreva o seu nome, por favor.</div>
         </div>
         <div>
           <label for="resumo-email">Seu e-mail *</label>
-          <input type="email" id="resumo-email" name="email" autocomplete="email" placeholder="Seu melhor e-mail...">
+          <input type="email" id="resumo-email" name="email" autocomplete="email" enterkeyhint="next" autocapitalize="none" autocorrect="off" placeholder="Seu melhor e-mail...">
           <div class="error" id="erro-resumo-email">Confira o seu e-mail, por favor.</div>
         </div>
       </div>
       <div>
         <label for="resumo-pedido">Seu pedido de oração (opcional)</label>
-        <textarea id="resumo-pedido" name="pedido_oracao" rows="3" placeholder="Escreva aqui o seu pedido de oração... (opcional)"></textarea>
+        <textarea id="resumo-pedido" name="pedido_oracao" rows="3" enterkeyhint="done" placeholder="Escreva aqui o seu pedido de oração... (opcional)"></textarea>
       </div>
       <label class="consent" for="resumo-consent"><input type="checkbox" id="resumo-consent" name="consent"> Concordo em receber o boletim semanal e posso me descadastrar a qualquer momento.</label>
       <div class="error" id="erro-resumo-consent">Para receber o resumo, marque o consentimento, por favor.</div>
@@ -517,7 +634,7 @@
     <h2>Receba nossas notificações</h2>
     <p style="text-align:left;">Inscreva-se no canal e ative o sininho para ser avisado sempre que uma oração nova for publicada — de manhã e à noite, todos os dias.</p>
     <div style="margin-top: 18px;">
-      <a class="btn dark" href="https://www.youtube.com/@UmapausaparaaAlmabr?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se no YouTube</a>
+      <a class="btn dark" href="https://www.youtube.com/@UmapausaparaaAlmabr?sub_confirmation=1" target="_blank" rel="noopener">🔔 Inscrever-se no YouTube</a>
     </div>
   </section>
 
