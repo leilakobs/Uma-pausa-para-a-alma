@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<title>Todas as Orações | Uma Pausa para a Alma</title>
+<meta name="description" content="Todas as orações do blog Uma Pausa para a Alma: Salmos narrados com o texto completo, reflexão e oração guiada, da mais recente para a mais antiga.">
+<style>
+  /* Estilo editorial da homepage (padrão feparahoje.com.br): container largo,
+     tudo à esquerda, muito espaço em branco, filete cinza fino entre as seções,
+     tipografia só por tamanho/peso/caixa-alta, paleta branco + preto +
+     cinza claro + dourado como único acento. */
+  :root {
+    --preto: #1a1a1a;
+    --tinta: #333333;
+    --cinza: #666666;
+    --cinza-claro: #f7f7f7;
+    --linha: #e5e5e5;
+    --dourado: #8a6508;
+    --dourado-texto: #8a6508;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --vermelho: #8B1A1A;
+  }
+  html {
+    font-size: 17px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Barra de tamanho da letra — fixa no topo, sempre visível. */
+  .letra-barra {
+    position: sticky; top: 0; z-index: 100;
+    background: #1a1a1a; color: #ffffff;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: max(10px, env(safe-area-inset-top)) 16px 10px; flex-wrap: wrap;
+  }
+  .letra-rotulo { font-size: 1rem; font-weight: 700; letter-spacing: .5px; }
+  .letra-barra button {
+    min-width: 48px; min-height: 48px;
+    font-family: inherit; font-size: 1.375rem; font-weight: 800; line-height: 1;
+    color: #1a1a1a; background: #ffffff; border: 2px solid #ffffff; border-radius: 10px;
+    padding: 6px 14px; cursor: pointer;
+  }
+  .letra-barra button:disabled { opacity: .45; cursor: default; }
+  .letra-nivel { font-size: 1rem; font-weight: 700; color: #E8B93C; min-width: 4.5rem; text-align: center; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem; line-height: 1.6;
+    color: var(--tinta); background: #ffffff;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  /* HERO — no estilo do BANNER DO CANAL no YouTube: céu claro com cruz de
+     madeira (Pexels 11824478, David González Jara), título PRETO em serifada
+     grande, faixa vermelha. */
+  header.hero {
+    text-align: center;
+    padding: 72px 20px 64px;
+    background-color: #fdf3d8;
+    background-image:
+      linear-gradient(rgba(255,246,220,.45), rgba(255,246,220,.30)),
+      url("https://images.pexels.com/photos/11824478/pexels-photo-11824478.jpeg?auto=compress&cs=tinysrgb&w=1920");
+    background-size: cover;
+    background-position: 68% 30%;
+    background-repeat: no-repeat;
+  }
+  header.hero .banner-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.375rem; font-weight: 700; letter-spacing: 3px;
+    color: #1a1a1a; line-height: 1.08; margin: 0 0 12px;
+    text-shadow: 0 1px 0 rgba(255,255,255,.55);
+  }
+  header.hero .banner-sub {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.938rem; letter-spacing: 4px; font-weight: 700;
+    color: #1a1a1a; margin-bottom: 20px;
+  }
+  header.hero .ribbon {
+    display: inline-block;
+    background: var(--vermelho); color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic; font-size: 1.25rem;
+    padding: 10px 22px; border-radius: 4px; margin-bottom: 20px;
+  }
+  header.hero .subtitle {
+    font-size: 1.125rem; color: #333; max-width: 560px; margin: 0 auto;
+    text-shadow: 0 1px 0 rgba(255,255,255,.7);
+  }
+  .stars { color: var(--dourado); font-size: 0.875rem; letter-spacing: 8px; }
+  section { margin-bottom: 72px; }
+  section > h2 {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 0.938rem; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--preto); text-align: left; margin-bottom: 10px;
+  }
+  section > h2::after { content: ""; flex: 1; height: 1px; background: var(--linha); }
+  .kicker {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--cinza); text-align: left; margin-bottom: 8px;
+  }
+  .section-sub { color: var(--cinza); font-size: 0.938rem; margin-bottom: 28px; text-align: left; }
+  .btn {
+    display: inline-block; text-decoration: none; text-align: center;
+    font-family: inherit; font-size: 1rem; font-weight: 700; letter-spacing: .2px;
+    color: #fff; background: var(--dourado); border: none; border-radius: 999px;
+    padding: 13px 26px; margin: 6px; cursor: pointer;
+    transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+    touch-action: manipulation;
+  }
+  .btn:active { transform: scale(0.97); }
+  button, a { touch-action: manipulation; }
+  button { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .btn.dark { background: var(--preto); }
+  .btn.ghost {
+    background: transparent; color: var(--preto);
+    border: 1.5px solid var(--preto);
+  }
+  .recent { list-style: none; }
+  .recent li {
+    border-bottom: 1px solid var(--linha); padding: 20px 0;
+  }
+  .recent li:last-child { border-bottom: none; }
+  .recent .row {
+    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
+  }
+  .recent a {
+    color: var(--preto); font-weight: 700; text-decoration: none;
+    font-size: 1.062rem; display: inline-block; padding: 6px 0;
+  }
+  .recent .date {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--cinza); white-space: nowrap;
+  }
+  .recent .excerpt {
+    font-size: 0.938rem; color: #555555; margin-top: 2px;
+  }
+  .recent .excerpt em { font-family: Georgia, "Times New Roman", serif; }
+  footer {
+    background: #111111; color: #999999;
+    margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+    padding: 56px 24px max(44px, env(safe-area-inset-bottom)); text-align: center; font-size: 0.938rem;
+  }
+  footer .footer-title {
+    font-family: Georgia, "Times New Roman", serif; font-size: 1.75rem; font-weight: 700;
+    letter-spacing: 2px; color: #ffffff; margin-bottom: 10px;
+  }
+  footer .footer-tag { color: #aaaaaa; margin-bottom: 24px; }
+  footer a { color: #cccccc; text-decoration: none; display: inline-block; padding: 10px 8px; margin: 0 2px; }
+  footer .stars { display: block; margin-bottom: 16px; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--dourado-texto); outline-offset: 2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { opacity: .9; }
+    .recent a:hover { color: var(--dourado-texto); }
+    footer a:hover { color: #ffffff; }
+  }
+  @media (max-width: 480px) {
+    header.hero .banner-title { font-size: 2.5rem; letter-spacing: 2px; }
+    header.hero .ribbon { font-size: 1.062rem; padding: 8px 14px; }
+    header.hero { padding: 48px 20px 44px; }
+    section > h2 { font-size: 0.875rem; letter-spacing: 2px; }
+    footer .footer-title { font-size: 1.375rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="letra-barra" role="group" aria-label="Tamanho da letra">
+  <span class="letra-rotulo">Tamanho da letra:</span>
+  <button id="letra-menos" type="button" aria-label="Diminuir o tamanho da letra">A−</button>
+  <span id="letra-nivel" class="letra-nivel" aria-live="polite">Normal</span>
+  <button id="letra-mais" type="button" aria-label="Aumentar o tamanho da letra">A+</button>
+</div>
+<script>
+/* Controle de tamanho da letra — 3 níveis (Normal 17 / Grande 19 / Maior 21),
+   salvo no navegador. Roda antes do resto da página para a letra não piscar. */
+(function () {
+  var NIVEIS = [
+    { px: 17, rotulo: "Normal" },
+    { px: 19, rotulo: "Grande" },
+    { px: 21, rotulo: "Maior" }
+  ];
+  var CHAVE = "upa-tamanho-letra";
+  var idx = 0;
+  try {
+    var salvo = parseInt(localStorage.getItem(CHAVE), 10);
+    if (!isNaN(salvo) && salvo >= 0 && salvo < NIVEIS.length) idx = salvo;
+  } catch (e) {}
+  function aplicar() {
+    document.documentElement.style.fontSize = NIVEIS[idx].px + "px";
+    var rotulo = document.getElementById("letra-nivel");
+    if (rotulo) rotulo.textContent = NIVEIS[idx].rotulo;
+    var menos = document.getElementById("letra-menos");
+    var mais = document.getElementById("letra-mais");
+    if (menos) menos.disabled = idx === 0;
+    if (mais) mais.disabled = idx === NIVEIS.length - 1;
+    try { localStorage.setItem(CHAVE, String(idx)); } catch (e) {}
+  }
+  document.getElementById("letra-menos").addEventListener("click", function () { if (idx > 0) { idx--; aplicar(); } });
+  document.getElementById("letra-mais").addEventListener("click", function () { if (idx < NIVEIS.length - 1) { idx++; aplicar(); } });
+  aplicar();
+})();
+</script>
+
+<header class="hero">
+  <h1 class="banner-title">UMA PAUSA<br>PARA A<br>ALMA</h1>
+  <div class="banner-sub">ORAÇÕES • REFLEXÕES • PALAVRA DE DEUS</div>
+  <div class="ribbon">Um canal de orações e esperança para fortalecer a sua fé!</div>
+  <div class="subtitle">Todas as orações publicadas no blog — Salmos narrados com o texto completo, reflexão e oração guiada — da mais recente para a mais antiga.</div>
+</header>
+
+<div class="wrap">
+
+  <section style="margin-top: 48px;">
+    <div class="kicker">Blog de orações</div>
+    <h2>Todas as Orações</h2>
+    <p class="section-sub">Leia a oração completa, com o texto da Bíblia, a reflexão e a oração guiada. Para assistir ao vídeo, abra a oração e toque em “Assistir no YouTube”.</p>
+    <ul class="recent">
+      <li>
+        <div class="row"><a href="salmo-140/">Salmo 140 — Oração da Manhã | Livra-me, Senhor</a><span class="date">11/12/2026</span></div>
+        <p class="excerpt"><em>“Livra-me, ó Senhor, do homem mau; guarda-me do homem violento.”</em> O Senhor sustenta a causa do oprimido.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-139/">Salmo 139 — Oração da Manhã | Senhor, Tu Me Sondaste</a><span class="date">10/12/2026</span></div>
+        <p class="excerpt"><em>“Senhor, tu me sondaste e me conheces.”</em> Deus conhece você por completo — e nunca deixa você.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-138/">Salmo 138 — Oração da Manhã | Eu Te Louvarei, Senhor</a><span class="date">08/12/2026</span></div>
+        <p class="excerpt"><em>“O Senhor aperfeiçoará o que me concerne.”</em> O que Deus começou na sua vida, Ele vai terminar.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-137/">Salmo 137 — Oração da Manhã | Junto aos Rios da Babilônia</a><span class="date">07/12/2026</span></div>
+        <p class="excerpt"><em>“Junto aos rios da Babilônia nos assentamos e choramos, lembrando-nos de Sião.”</em> A saudade não apagou a fé.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-136/">Salmo 136 — Oração da Manhã | Louvai ao Senhor</a><span class="date">05/12/2026</span></div>
+        <p class="excerpt"><em>“Porque a sua benignidade é para sempre.”</em> Vinte e seis vezes o mesmo refrão.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-135/">Salmo 135 — Oração da Manhã | Louvai ao Senhor</a><span class="date">04/12/2026</span></div>
+        <p class="excerpt"><em>“Louvai ao Senhor, porque o Senhor é bom.”</em> Você é o tesouro peculiar do Senhor.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-134/">Salmo 134 — Oração da Manhã | Te Abençoe Desde Sião</a><span class="date">03/12/2026</span></div>
+        <p class="excerpt"><em>“O Senhor, que fez o céu e a terra, te abençoe desde Sião!”</em> O fecho dos cânticos dos degraus.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-132/">Salmo 132 — Oração da Manhã | Abençoarei Abundantemente</a><span class="date">01/12/2026</span></div>
+        <p class="excerpt"><em>“Abençoarei abundantemente a sua provisão.”</em> Deus quer morar com você.</p>
+      </li>
+      <li>
+        <div class="row"><a href="oracao-da-noite-30/">Oração da Noite 30 — Até de Noite, o Coração Ensina</a><span class="date">30/11/2026</span></div>
+        <p class="excerpt"><em>Salmo 16:7</em> — até de noite, o coração ensina.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-133/">Salmo 133 — Oração da Manhã</a><span class="date">30/11/2026</span></div>
+        <p class="excerpt"><em>“Quão bom e quão suave é que os irmãos vivam em união.”</em> Ali o Senhor ordena a bênção e a vida para sempre.</p>
+      </li>
+      <li>
+        <div class="row"><a href="advento-1-esperanca/">Advento 1 — Esperança: A Primeira Promessa</a><span class="date">29/11/2026</span></div>
+        <p class="excerpt">A primeira promessa — do Éden a Belém, Deus cumpre o que promete.</p>
+      </li>
+      <li>
+        <div class="row"><a href="salmo-91/">Salmo 91 — Oração da Manhã | À Sombra do Onipotente</a><span class="date">28/11/2026</span></div>
+        <p class="excerpt"><em>“Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.”</em> O salmo da proteção.</p>
+      </li>
+    </ul>
+    <div style="text-align:center; margin-top: 32px;">
+      <a class="btn ghost" href="../">Voltar para a página inicial</a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="stars">✦ ✦ ✦</span>
+    <div class="footer-title">UMA PAUSA PARA A ALMA</div>
+    <p class="footer-tag">Oração da manhã e oração da noite com a Palavra de Deus narrada.</p>
+    <a href="https://www.youtube.com/@UmapausaparaaAlmabr" target="_blank" rel="noopener">YouTube</a> •
+    <a href="https://www.instagram.com/umapausaparaaalma/" target="_blank" rel="noopener">Instagram</a> •
+    <a href="https://www.facebook.com/profile.php?id=61597143982496" target="_blank" rel="noopener">Facebook</a> •
+    <a href="../advento/">Advento — A Caminho de Belém</a>
+  </footer>
+
+</div>
+</body>
+</html>
